@@ -9,8 +9,17 @@ import { X, Menu } from "lucide-react";
 export function Navigation() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const isCase = usePathname().startsWith("/case-study");
+  const pathname = usePathname();
+  const isCase = pathname.startsWith("/case-study");
   const [overHero, setOverHero] = useState(true);
+  const [lastPath, setLastPath] = useState(pathname);
+  if (lastPath !== pathname) {
+    /* A new page starts at the top, so the bar must not fade from the old state */
+    setLastPath(pathname);
+    setScrolled(false);
+    setOverHero(true);
+    setMenuOpen(false);
+  }
   const onDark = isCase && overHero && !menuOpen;
 
   useEffect(() => {
@@ -35,10 +44,8 @@ export function Navigation() {
 
   return (
     <>
-      <motion.nav
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.2 }}
+      <nav
+        key={pathname}
         className={`fixed top-0 left-0 right-0 z-50 px-6 md:px-12 lg:px-24 transition-all duration-300 ${
           scrolled || menuOpen
             ? `py-4 backdrop-blur-md border-b ${onDark ? "bg-black/70 border-white/10" : "bg-white/95 border-black/10"}`
@@ -85,7 +92,7 @@ export function Navigation() {
             </button>
           </div>
         </div>
-      </motion.nav>
+      </nav>
 
       {/* Mobile menu overlay */}
       <AnimatePresence>

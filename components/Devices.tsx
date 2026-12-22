@@ -56,7 +56,7 @@ function Laptop({ screens, open, step, pan, priority }: { screens: Screen[]; ope
         style={{ rotateX, transformOrigin: "50% 100%" }}
         className="relative mx-[7%] rounded-t-[2.6%/4%] bg-[#0b0c0e] p-[1.5%] pb-[1.9%] ring-1 ring-[#8d9197] shadow-[inset_0_1px_0_rgba(255,255,255,0.25)]"
       >
-        <motion.div style={{ opacity: light }} className="relative overflow-hidden rounded-[0.8%/1.2%] aspect-[16/10] bg-white">
+        <motion.div style={{ opacity: light }} className="relative overflow-hidden rounded-[0.8%/1.2%] aspect-[16/10] bg-[#14161b]">
           {screens.map((s, i) => (
             <Layer key={s.src} i={i} step={step}>
               <PannedScreen screen={s} pan={pan} priority={priority && i === 0} />

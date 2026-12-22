@@ -1,9 +1,8 @@
 "use client";
-import { useEffect, useRef } from "react";
-import { animate, motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
+import { useRef } from "react";
+import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
 import { DeviceScene } from "@/components/Devices";
 import type { ProjectMedia } from "@/lib/portfolioData";
-import { SPRING } from "@/lib/animations";
 
 interface PinnedHeroProps {
   media: ProjectMedia;
@@ -31,7 +30,7 @@ export function PinnedHero({ media, tone, labels, children }: PinnedHeroProps) {
   const ref = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const eased = useSpring(scrollYProgress, { stiffness: 220, damping: 40, mass: 0.4 });
+  const eased = useSpring(scrollYProgress, { stiffness: 220, damping: 40, mass: 0.4, skipInitialAnimation: true });
   const p = useTransform(eased, (v) => (reduced ? 0 : v));
 
   const count = Math.max(media.desktop?.length ?? 1, 1);
@@ -39,11 +38,8 @@ export function PinnedHero({ media, tone, labels, children }: PinnedHeroProps) {
   const long = tall || count > 1;
   const grow = long ? 0.4 : 0.75;
 
-  const open = useMotionValue(0);
-  useEffect(() => {
-    const c = animate(open, 1, { ...SPRING, damping: 20, delay: 0.25 });
-    return () => c.stop();
-  }, [open]);
+  /* The lid is already open here: the entrance is a CSS rise, and scroll does the rest */
+  const open = useMotionValue(1);
 
   const move = useTransform(p, (v) => smooth(range(v, 0.02, grow)));
   const play = useTransform(p, (v) => range(v, grow, 0.96));
@@ -71,10 +67,15 @@ export function PinnedHero({ media, tone, labels, children }: PinnedHeroProps) {
         >
           <div
             aria-hidden="true"
-            className="absolute inset-[6%] rounded-full blur-[90px]"
-            style={{ background: media.accent, opacity: dark ? 0.4 : 0.28 }}
+            className="absolute -inset-[14%]"
+            style={{
+              background: `radial-gradient(closest-side, ${media.accent}, transparent)`,
+              opacity: dark ? 0.42 : 0.3,
+            }}
           />
-          <DeviceScene media={media} open={open} step={step} pan={play} spread={media.desktop ? undefined : move} priority />
+          <div className="hero-enter relative">
+            <DeviceScene media={media} open={open} step={step} pan={play} spread={media.desktop ? undefined : move} priority />
+          </div>
         </motion.div>
 
         {labels && (

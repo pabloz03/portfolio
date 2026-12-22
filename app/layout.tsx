@@ -38,6 +38,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${bebasNeue.variable} ${dmSans.variable} scroll-smooth`}
     >
       <body className="bg-white text-black antialiased">
