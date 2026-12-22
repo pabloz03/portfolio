@@ -56,11 +56,11 @@ export function PinnedHero({ media, tone, labels, children }: PinnedHeroProps) {
   return (
     <section
       ref={ref}
-      className={`relative motion-reduce:!h-screen ${count > 2 ? "h-[380vh]" : long ? "h-[280vh]" : "h-[190vh]"} ${dark ? "bg-black" : "bg-[#f3f4f6]"}`}
+      className={`relative motion-reduce:!h-svh ${count > 2 ? "h-[380svh]" : long ? "h-[280svh]" : "h-[190svh]"} ${dark ? "bg-black" : "bg-[#f3f4f6]"}`}
     >
-      <div className="sticky top-0 h-screen min-h-[600px] overflow-hidden">
+      <div className="sticky top-0 h-svh overflow-hidden">
         <motion.div
-          className={`absolute left-1/2 top-1/2 w-[min(88vw,118vh)] will-change-transform lg:[--x0:23vw] lg:[--y0:2vh] lg:[--s0:0.58] [--x0:0vw] [--s0:0.95] ${dark ? "[--y0:26vh]" : "[--y0:max(38vh,345px)]"}`}
+          className={`absolute left-1/2 top-1/2 w-[min(88vw,118vh)] will-change-transform lg:[--x0:23vw] lg:[--y0:2vh] lg:[--s0:0.58] [--x0:0vw] [--s0:0.95] land:![--x0:23vw] land:![--y0:3svh] land:![--s0:0.82] ${dark ? "[--y0:26svh] short:![--y0:calc(50svh-31vw-10px)]" : "[--y0:max(38svh,345px)] short:![--y0:56svh]"}`}
           style={
             {
               "--p": move,
@@ -80,7 +80,7 @@ export function PinnedHero({ media, tone, labels, children }: PinnedHeroProps) {
         {labels && (
           <motion.div
             aria-hidden="true"
-            className="absolute inset-x-0 bottom-[4vh] h-10 font-display text-3xl text-black"
+            className="absolute inset-x-0 bottom-[4svh] land:bottom-0 h-10 font-display text-3xl land:text-xl text-black"
             style={{ opacity: move }}
           >
             {labels.map((text, i) => (

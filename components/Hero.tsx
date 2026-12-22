@@ -23,12 +23,12 @@ export function Hero() {
       tone="light"
       labels={labels}
     >
-      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24 pt-24 lg:pt-28 h-full">
-        <motion.div initial="hidden" animate="visible" className="lg:max-w-[44vw]">
+      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24 pt-24 lg:pt-28 short:pt-20 land:!pt-[72px] h-full">
+        <motion.div initial="hidden" animate="visible" className="lg:max-w-[44vw] land:max-w-[44vw]">
           {/* Status */}
-          <motion.div variants={fadeIn} custom={0} className="flex items-center gap-3 mb-5 lg:mb-6">
+          <motion.div variants={fadeIn} custom={0} className="flex items-center gap-3 mb-5 lg:mb-6 land:hidden">
             <div className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
-            <span className="text-xs font-sans font-light text-[#666] tracking-[0.2em] uppercase">
+            <span className="text-xs font-sans font-light text-[#666] tracking-[0.12em] sm:tracking-[0.2em] uppercase">
               Available for Senior Design Roles
             </span>
           </motion.div>
@@ -37,13 +37,13 @@ export function Hero() {
           <motion.p
             variants={slideInUp}
             custom={0.05}
-            className="text-xs font-sans font-light text-[#6b6b6b] tracking-[0.18em] uppercase mb-4 lg:mb-6"
+            className="text-xs font-sans font-light text-[#6b6b6b] tracking-[0.18em] uppercase mb-4 lg:mb-6 short:hidden land:hidden"
           >
             Pablo Rodriguez · Senior Product Designer · Guatemala City
           </motion.p>
 
           {/* Headline — Bebas Neue, massive */}
-          <h1 className="font-display text-[17vw] sm:text-[14vw] md:text-[10vw] lg:text-[min(9vw,12.8vh)] text-black leading-[0.92] tracking-tight mb-5 md:mb-10">
+          <h1 className="font-display text-[17vw] sm:text-[14vw] md:text-[10vw] lg:text-[min(9vw,12.8vh)] text-black leading-[0.92] tracking-tight mb-5 md:mb-10 land:!mb-3 land:!text-[13svh]">
             <MaskedLines
               delay={0.05}
               lines={[
@@ -59,7 +59,7 @@ export function Hero() {
           <motion.p
             variants={slideInUp}
             custom={0.3}
-            className="text-sm md:text-base lg:text-lg font-sans font-light text-[#666] max-w-md leading-relaxed mb-6 md:mb-12 lg:mb-8 tracking-wide"
+            className="text-sm md:text-base lg:text-lg font-sans font-light text-[#666] max-w-md leading-relaxed mb-6 md:mb-12 lg:mb-8 land:!mb-3 land:!text-xs tracking-wide"
           >
             10+ years turning ambiguous problems into measurable outcomes.
             Fintech, B2B SaaS, 0→1 products.
@@ -70,14 +70,14 @@ export function Hero() {
             custom={0.36} className="flex flex-row gap-3">
             <a
               href="#work"
-              className="group inline-flex items-center gap-3 px-6 md:px-8 py-3.5 md:py-4 bg-black text-white font-sans font-light text-xs tracking-[0.2em] uppercase hover:bg-[#333] transition-all duration-300"
+              className="group inline-flex items-center gap-3 px-4 min-[375px]:px-6 md:px-8 py-3.5 md:py-4 land:!py-3.5 whitespace-nowrap bg-black text-white font-sans font-light text-xs tracking-[0.12em] sm:tracking-[0.2em] uppercase hover:bg-[#333] transition-all duration-300"
             >
               View Work
               <ArrowDown className="w-3.5 h-3.5 group-hover:translate-y-1 transition-transform" />
             </a>
             <a
               href="#about"
-              className="inline-flex items-center gap-3 px-6 md:px-8 py-3.5 md:py-4 border border-black text-black font-sans font-light text-xs tracking-[0.2em] uppercase hover:bg-black hover:text-white transition-all duration-300"
+              className="inline-flex items-center gap-3 px-4 min-[375px]:px-6 md:px-8 py-3.5 md:py-4 land:!py-3.5 whitespace-nowrap border border-black text-black font-sans font-light text-xs tracking-[0.12em] sm:tracking-[0.2em] uppercase hover:bg-black hover:text-white transition-all duration-300"
             >
               About Me
             </a>

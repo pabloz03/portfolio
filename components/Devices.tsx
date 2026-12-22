@@ -9,7 +9,7 @@ const clamp = (v: number) => Math.min(1, Math.max(0, v));
 
 /* step 0..n-1: holds each screen, then crossfades to the next one */
 function Layer({ i, step, children }: { i: number; step: MotionValue<number>; children: React.ReactNode }) {
-  const opacity = useTransform(step, (s) => (i === 0 ? 1 : clamp((s - (i - 1) - 0.35) / 0.3)));
+  const opacity = useTransform(step, (s) => (i === 0 ? 1 : clamp((s - (i - 1) - 0.42) / 0.16)));
   return (
     <motion.div className="absolute inset-0" style={{ opacity }}>
       {children}

@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* Small phones, and phones held sideways */
+@custom-variant short (@media (orientation: portrait) and (max-height: 700px));
+@custom-variant land (@media (orientation: landscape) and (max-height: 600px));
+
 @theme {
   /* Black & White palette */
   --color-ink: #000000;

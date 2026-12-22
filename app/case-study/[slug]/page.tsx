@@ -45,23 +45,23 @@ export default async function CaseStudyPage({ params }: Props) {
       <ScrollProgress />
       {/* ── HERO ─────────────────────────────────────────────────────── */}
       <PinnedHero media={cs.media} tone="dark">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24 h-full flex flex-col pt-24 lg:pt-0 lg:justify-center">
-          <div className="lg:max-w-[38vw]">
-            <ScrollReveal className="flex flex-wrap gap-2 mb-5">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24 h-full flex flex-col pt-24 lg:pt-0 lg:justify-center short:pt-20 land:!pt-12 land:justify-center">
+          <div className="lg:max-w-[38vw] land:max-w-[40vw]">
+            <ScrollReveal className="flex flex-wrap gap-2 mb-5 short:hidden land:hidden">
               {cs.tags.map((tag) => (
                 <span key={tag} className="text-xs text-[#b3b3b3] px-3 py-1 rounded-full border border-white/25">
                   {tag}
                 </span>
               ))}
             </ScrollReveal>
-            <h1 className="font-display text-white leading-[0.95] text-6xl lg:text-[min(6vw,7rem)] mb-4">
+            <h1 className="font-display text-white leading-[0.95] text-6xl lg:text-[min(6vw,7rem)] short:text-5xl land:!text-5xl mb-4">
               <MaskedLines delay={0.06} lines={[{ text: cs.title }]} />
             </h1>
             <ScrollReveal delay={0.18}>
-              <p className="font-sans text-[#a3a3a3] text-base lg:text-lg">{cs.subtitle}</p>
+              <p className="font-sans text-[#a3a3a3] text-base lg:text-lg short:text-sm land:!text-sm">{cs.subtitle}</p>
             </ScrollReveal>
             <ScrollReveal delay={0.24}>
-              <span className="font-display block mt-4 lg:mt-8 text-3xl lg:text-5xl text-white">{cs.hook.metric}</span>
+              <span className="font-display block mt-4 lg:mt-8 short:mt-3 text-3xl lg:text-5xl land:!text-3xl text-white">{cs.hook.metric}</span>
             </ScrollReveal>
           </div>
         </div>

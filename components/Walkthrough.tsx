@@ -20,7 +20,7 @@ export function Walkthrough({ shots }: { shots: Shot[] }) {
     <section className="px-6 md:px-12 lg:px-24 bg-[#e9ebf5]">
       <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 py-24 lg:py-0">
         <div className="hidden lg:block">
-          <div className="sticky top-0 h-screen flex items-center justify-center">
+          <div className="sticky top-0 h-svh flex items-center justify-center">
             <div className={`${PHONE_SHELL} h-[min(76vh,680px)] aspect-[390/844]`}>
               {shots.map((shot, i) => (
                 <motion.div

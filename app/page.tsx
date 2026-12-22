@@ -122,19 +122,19 @@ export default function Home() {
                 builds trust, and moves metrics.
               </p>
 
-              <div className="flex items-center gap-8 border-t border-[#e0e0e0] pt-8">
+              <div className="flex items-center gap-4 min-[375px]:gap-8 border-t border-[#e0e0e0] pt-8">
                 <div>
-                  <span className="font-display text-5xl text-black block"><CountUp value={10} suffix="+" /></span>
+                  <span className="font-display text-4xl min-[375px]:text-5xl text-black block"><CountUp value={10} suffix="+" /></span>
                   <span className="font-sans font-light text-[10px] text-[#999] tracking-[0.2em] uppercase">Years</span>
                 </div>
                 <div className="w-px h-12 bg-[#e0e0e0]" />
                 <div>
-                  <span className="font-display text-5xl text-black block"><CountUp value={30} suffix="+" /></span>
+                  <span className="font-display text-4xl min-[375px]:text-5xl text-black block"><CountUp value={30} suffix="+" /></span>
                   <span className="font-sans font-light text-[10px] text-[#999] tracking-[0.2em] uppercase">Products</span>
                 </div>
                 <div className="w-px h-12 bg-[#e0e0e0]" />
                 <div>
-                  <span className="font-display text-5xl text-black block"><CountUp value={5} /></span>
+                  <span className="font-display text-4xl min-[375px]:text-5xl text-black block"><CountUp value={5} /></span>
                   <span className="font-sans font-light text-[10px] text-[#999] tracking-[0.2em] uppercase">Industries</span>
                 </div>
               </div>
