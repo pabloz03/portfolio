@@ -47,7 +47,7 @@ export const caseStudies: CaseStudy[] = [
     subtitle: "The design system I founded and lead at Banrural, used by five business areas",
     hook: { metric: "150+ Components", statement: "Banrural had no design system when I joined. I started Aurora in 2025. Today five business areas design with the same 150+ components and semantic tokens." },
     tags: ["Design Systems", "Design Leadership", "Design Ops"],
-    media: { accent: "#f28a05", desktop: [desktop("aurora-desktop", "Aurora Core, the Banrural design system")] },
+    media: { accent: "#f28a05", desktop: [desktop("aurora-cover", "Aurora Core, the Banrural design system")] },
     year: "2025 – Present",
     role: "Founder and Lead",
     timeline: "Ongoing since 2025",
