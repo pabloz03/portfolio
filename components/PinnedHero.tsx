@@ -60,7 +60,7 @@ export function PinnedHero({ media, tone, labels, children }: PinnedHeroProps) {
     >
       <div className="sticky top-0 h-svh overflow-hidden">
         <motion.div
-          className={`absolute left-1/2 top-1/2 w-[min(88vw,118vh)] will-change-transform lg:[--x0:23vw] lg:[--y0:2vh] lg:[--s0:0.58] [--x0:0vw] [--s0:0.95] land:![--x0:23vw] land:![--y0:3svh] land:![--s0:0.82] ${dark ? "[--y0:26svh] short:![--y0:calc(50svh-31vw-10px)]" : "[--y0:max(38svh,345px)] short:![--y0:56svh]"}`}
+          className={`absolute left-1/2 top-1/2 w-[min(88vw,118vh)] will-change-transform lg:[--x0:23vw] lg:[--y0:2vh] lg:[--s0:0.58] [--x0:0vw] [--s0:0.95] land:![--x0:23vw] land:![--y0:3svh] land:![--s0:0.82] ${dark ? "[--y0:26svh] short:![--y0:calc(50svh-31vw-10px)]" : "[--y0:max(38svh,345px)] short:![--y0:58svh]"}`}
           style={
             {
               "--p": move,

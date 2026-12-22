@@ -11,15 +11,15 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mb-16">
           <div>
             <h2 className="font-display text-5xl md:text-7xl text-white leading-tight mb-8">
-              Let&apos;s build
+              Tell me what
               <br />
-              something
+              you are trying
               <br />
-              worth building.
+              to solve.
             </h2>
             <div className="flex items-center gap-2 text-[#666] text-xs font-sans font-light tracking-[0.15em] uppercase">
               <div className="w-1.5 h-1.5 rounded-full bg-green-500" />
-              <span>Currently available</span>
+              <span>Open to conversations</span>
             </div>
           </div>
 
@@ -55,7 +55,7 @@ export function Footer() {
 
         <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <p className="font-display text-sm text-[#666] tracking-widest">
-            Pablo Rodriguez — Senior Product Designer
+            Pablo Rodriguez — Product Design Lead
           </p>
           <p className="font-sans font-light text-[#666] text-xs tracking-wide">
             &copy; {year}

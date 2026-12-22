@@ -29,7 +29,7 @@ export function Hero() {
           <motion.div variants={fadeIn} custom={0} className="flex items-center gap-3 mb-5 lg:mb-6 land:hidden">
             <div className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
             <span className="text-xs font-sans font-light text-[#666] tracking-[0.12em] sm:tracking-[0.2em] uppercase">
-              Available for Senior Design Roles
+              Leading mobile design at Banrural
             </span>
           </motion.div>
 
@@ -39,7 +39,7 @@ export function Hero() {
             custom={0.05}
             className="text-xs font-sans font-light text-[#6b6b6b] tracking-[0.18em] uppercase mb-4 lg:mb-6 short:hidden land:hidden"
           >
-            Pablo Rodriguez · Senior Product Designer · Guatemala City
+            Pablo Rodriguez · Product Design Lead · Guatemala City
           </motion.p>
 
           {/* Headline — Bebas Neue, massive */}
@@ -47,10 +47,10 @@ export function Hero() {
             <MaskedLines
               delay={0.05}
               lines={[
-                { text: "I design" },
-                { text: "products", className: "text-[#c4c4c4]" },
-                { text: "that move" },
-                { text: "metrics." },
+                { text: "I lead" },
+                { text: "the design", className: "text-[#c4c4c4]" },
+                { text: "of banking" },
+                { text: "products." },
               ]}
             />
           </h1>
@@ -61,8 +61,8 @@ export function Hero() {
             custom={0.3}
             className="text-sm md:text-base lg:text-lg font-sans font-light text-[#666] max-w-md leading-relaxed mb-6 md:mb-12 lg:mb-8 land:!mb-3 land:!text-xs tracking-wide"
           >
-            10+ years turning ambiguous problems into measurable outcomes.
-            Fintech, B2B SaaS, 0→1 products.
+            I run a team of six designers and founded Aurora, the design system
+            behind five areas of the bank. I still design, prototype and code.
           </motion.p>
 
           {/* CTAs */}

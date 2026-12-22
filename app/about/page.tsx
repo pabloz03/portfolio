@@ -9,38 +9,38 @@ export const metadata: Metadata = {
 };
 
 const skills = [
-  { name: "UX Research", desc: "User interviews, usability testing, surveys, behavioral analytics" },
-  { name: "Systems Design", desc: "Design systems, component libraries, token architecture" },
-  { name: "Prototyping", desc: "High-fidelity Figma prototypes, interactive flows, micro-interactions" },
-  { name: "Data Visualization", desc: "Dashboard design, chart composition, insight-first layouts" },
-  { name: "Stakeholder Management", desc: "C-suite presentations, cross-functional alignment, design reviews" },
-  { name: "Accessibility", desc: "WCAG 2.1 AA compliance, inclusive design, screen reader testing" },
+  { name: "Design Leadership", desc: "I lead six designers: reviews, mentoring, priorities, and alignment with product and engineering." },
+  { name: "Design Systems", desc: "Aurora: 150+ components on semantic tokens, in use across five business areas." },
+  { name: "Design Ops", desc: "Approval flow, quality criteria, pattern documentation and team rituals that do not depend on me." },
+  { name: "UX Research", desc: "Interviews about real, recent events, usability tests and product analytics." },
+  { name: "Prototyping in Code", desc: "Working prototypes in React and HTML with Claude and Cursor, before the final design in Figma." },
+  { name: "Accessibility", desc: "WCAG 2.1 as part of every design review, not as a final check." },
 ];
 
 const experience = [
   {
-    year: "2022 – Present",
-    title: "Senior Product Designer",
-    company: "Independent / Freelance",
-    desc: "Leading design for fintech, B2B SaaS, and 0→1 products. Clients across 3 continents.",
+    year: "Feb 2025 – Present",
+    title: "Product Design Lead",
+    company: "Banrural · Guatemala",
+    desc: "I lead UX for the mobile banking app with a team of six designers. I founded Aurora, the bank's design system, and I run the Design Ops program: approvals, quality, documentation and team culture.",
   },
   {
-    year: "2019 – 2022",
-    title: "Product Designer",
-    company: "Health & Wellness Tech",
-    desc: "Led redesign of enterprise healthcare platform. Established first design system, reducing QA burden by 60%.",
+    year: "Mar 2024 – Feb 2025",
+    title: "Lead UX/UI and Product Designer",
+    company: "Eyefly Technologies · Remote",
+    desc: "I led the product from research to launch, including the analytics dashboard that real estate sales teams use to decide which units to push.",
   },
   {
-    year: "2016 – 2019",
-    title: "UX Designer",
-    company: "FinTech Startup",
-    desc: "0→1 mobile banking product. Took from concept to 50K+ active users.",
+    year: "Apr 2024 – Jan 2025",
+    title: "UX/UI Lead Consultant",
+    company: "SafeGuard Global, via Cognits · Freelance",
+    desc: "I led the design of the Safeguard Pay site, from discovery to launch.",
   },
   {
-    year: "2014 – 2016",
-    title: "UI/UX Designer",
-    company: "Digital Agency",
-    desc: "Delivered 20+ client projects across e-commerce, media, and hospitality.",
+    year: "Nov 2019 – Apr 2024",
+    title: "Design Lead",
+    company: "Zoomforth · Remote",
+    desc: "I designed 440+ microsites for enterprise clients and built the Figma design system that kept them consistent.",
   },
 ];
 
@@ -57,7 +57,7 @@ export default function AboutPage() {
           </ScrollReveal>
           <ScrollReveal delay={0.1} className="mb-16">
             <h1 className="font-display text-6xl md:text-8xl text-black leading-[1.0] tracking-tight max-w-4xl">
-              Designing at the intersection of clarity and precision.
+              I lead a design team, and I still build.
             </h1>
           </ScrollReveal>
 
@@ -67,14 +67,14 @@ export default function AboutPage() {
                 {SITE_CONFIG.bio}
               </p>
               <p className="font-sans font-light text-[#666] leading-relaxed mb-6 text-sm">
-                I believe great design is invisible. When it works, users don&apos;t
-                think about the interface — they think about what they&apos;re
-                accomplishing. That&apos;s the standard I hold my work to.
+                Banking is a good test for a designer. People check their balance in a
+                hurry, send money to family and worry about mistakes. My job is to make
+                each step clear, and to help six designers do the same.
               </p>
               <p className="font-sans font-light text-[#666] leading-relaxed text-sm">
-                Based in Guatemala City, working with teams globally — from early-stage
-                startups finding product-market fit to enterprise teams scaling complex
-                systems. The common thread: ambiguity in, clarity out.
+                I also run a CrossFit gym in Guatemala City and build its app. I made a
+                sleep tracker for my family. I like to own a problem from the first
+                question to the working product.
               </p>
             </ScrollReveal>
 
@@ -82,17 +82,17 @@ export default function AboutPage() {
               <div className="grid grid-cols-3 gap-0 border border-[#e0e0e0] mb-8">
                 {[
                   { value: "10+", label: "Years" },
-                  { value: "30+", label: "Products" },
-                  { value: "5", label: "Industries" },
+                  { value: "150+", label: "Components" },
+                  { value: "6", label: "Designers" },
                 ].map((stat, i) => (
                   <div
                     key={stat.label}
-                    className={`p-8 text-center ${i < 2 ? "border-r border-[#e0e0e0]" : ""}`}
+                    className={`px-2 py-8 sm:p-8 text-center ${i < 2 ? "border-r border-[#e0e0e0]" : ""}`}
                   >
-                    <span className="font-display text-5xl text-black block mb-1">
+                    <span className="font-display text-4xl sm:text-5xl text-black block mb-1">
                       {stat.value}
                     </span>
-                    <span className="font-sans font-light text-[10px] text-[#999] tracking-[0.2em] uppercase">
+                    <span className="font-sans font-light text-[10px] text-[#999] tracking-[0.08em] sm:tracking-[0.2em] uppercase">
                       {stat.label}
                     </span>
                   </div>
@@ -106,13 +106,13 @@ export default function AboutPage() {
                 <div className="flex items-center gap-2 mb-2">
                   <div className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
                   <p className="font-sans font-light text-sm text-black">
-                    Available for senior design roles
+                    Leading mobile banking design at Banrural
                   </p>
                 </div>
                 <div className="flex items-center gap-2 mb-2">
                   <div className="w-1.5 h-1.5 rounded-full bg-blue-500" />
                   <p className="font-sans font-light text-sm text-black">
-                    Starting a Master&apos;s in Illustration &amp; Animation — ESDESIGN Barcelona, Oct 2026
+                    Studying a Master&apos;s in Animation and Illustration at ESDESIGN Barcelona
                   </p>
                 </div>
                 <p className="font-sans font-light text-xs text-[#999] mt-1">
@@ -132,7 +132,7 @@ export default function AboutPage() {
               Expertise
             </p>
             <h2 className="font-display text-6xl md:text-7xl text-black leading-tight">
-              What I bring.
+              What I do.
             </h2>
           </ScrollReveal>
 
@@ -161,7 +161,7 @@ export default function AboutPage() {
               Experience
             </p>
             <h2 className="font-display text-6xl md:text-7xl text-black leading-tight">
-              10+ years of practice.
+              Where I have worked.
             </h2>
           </ScrollReveal>
 

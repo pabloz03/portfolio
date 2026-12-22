@@ -155,7 +155,7 @@ export default async function CaseStudyPage({ params }: Props) {
               Discovery
             </p>
             <h2 className="font-display text-4xl text-black leading-tight mb-6">
-              What the research revealed.
+              What I learned.
             </h2>
             <p className="font-sans text-[#666] max-w-2xl leading-relaxed">
               {cs.discovery.research}
@@ -187,7 +187,7 @@ export default async function CaseStudyPage({ params }: Props) {
               Solution
             </p>
             <h2 className="font-display text-4xl text-black leading-tight mb-6">
-              The architecture.
+              How it works.
             </h2>
             <p className="font-sans text-[#666] max-w-2xl leading-relaxed">
               {cs.solution.approach}
@@ -283,7 +283,7 @@ export default async function CaseStudyPage({ params }: Props) {
               Outcomes
             </p>
             <h2 className="font-display text-4xl text-black leading-tight mb-6">
-              What moved.
+              What changed.
             </h2>
           </ScrollReveal>
 

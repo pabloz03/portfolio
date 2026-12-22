@@ -19,13 +19,13 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Pablo Rodriguez — Senior Product Designer",
+  title: "Pablo Rodriguez — Product Design Lead",
   description:
-    "10+ years designing fintech, B2B SaaS, and 0→1 products. Based in Guatemala City.",
+    "Product Design Lead at Banrural. I lead mobile banking design and founded the Aurora design system. Based in Guatemala City.",
   openGraph: {
-    title: "Pablo Rodriguez — Senior Product Designer",
+    title: "Pablo Rodriguez — Product Design Lead",
     description:
-      "Portfolio of Pablo Rodriguez, senior product designer specializing in fintech and B2B SaaS.",
+      "I lead mobile banking design at Banrural and founded the Aurora design system.",
     type: "website",
   },
 };

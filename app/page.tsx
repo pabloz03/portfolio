@@ -11,33 +11,33 @@ import { SITE_CONFIG } from "@/lib/constants";
 const processSteps = [
   {
     number: "01",
-    title: "Research",
+    title: "Understand",
     description:
-      "Deep user interviews, competitive audits, and behavioral data. I don't guess — I investigate.",
+      "I ask people to walk me through the last time they did the task. Real events tell me more than opinions, and the data tells me how often they happen.",
   },
   {
     number: "02",
-    title: "Architect",
+    title: "Prototype",
     description:
-      "Information architecture, flow mapping, and system design before a single pixel is pushed.",
+      "I build working prototypes in code with Claude and Cursor. Stakeholders and developers try the real interaction before anyone commits to it.",
   },
   {
     number: "03",
-    title: "Deliver",
+    title: "Scale",
     description:
-      "Pixel-perfect specs, dev-ready handoffs, and measurable outcomes tied to business KPIs.",
+      "What works becomes a pattern in the system: documented, accessible and reviewed. The next designer on the team starts from there.",
   },
 ];
 
 const skills = [
+  "Design Leadership",
+  "Design Systems",
+  "Design Ops",
+  "Mobile Banking",
   "UX Research",
-  "Systems Design",
-  "Prototyping",
-  "Data Visualization",
-  "Stakeholder Management",
+  "Prototyping in Code",
   "Accessibility (WCAG)",
   "0→1 Products",
-  "Design Systems",
 ];
 
 export default function Home() {
@@ -58,7 +58,7 @@ export default function Home() {
             </p>
             <h2 className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-black leading-tight">
               <MaskedLines
-                lines={[{ text: "Eight projects." }, { text: "Measurable results.", className: "text-[#c4c4c4]" }]}
+                lines={[{ text: "Eight projects." }, { text: "What changed, and why.", className: "text-[#c4c4c4]" }]}
               />
             </h2>
           </ScrollReveal>
@@ -79,7 +79,7 @@ export default function Home() {
               How I Work
             </p>
             <h2 className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-black leading-tight">
-              <MaskedLines lines={[{ text: "Process," }, { text: "not magic." }]} />
+              <MaskedLines lines={[{ text: "Ask. Build." }, { text: "Make it last." }]} />
             </h2>
           </ScrollReveal>
 
@@ -112,30 +112,29 @@ export default function Home() {
                 About
               </p>
               <h2 className="font-display text-5xl md:text-6xl text-black leading-tight mb-8">
-                Clarity is a design decision.
+                I lead, and I still build.
               </h2>
               <ScrubText text={SITE_CONFIG.bio} className="font-sans text-xl md:text-2xl text-black leading-relaxed mb-6" />
               <p className="font-sans font-light text-[#666] leading-relaxed mb-10 text-sm">
-                I&apos;ve led design for products across fintech, healthcare, and
-                real estate tech — always anchored in user research and shipped
-                with precise developer handoffs. My work reduces ambiguity,
-                builds trust, and moves metrics.
+                My week goes from design reviews and mentoring to flows and prototypes.
+                Outside the bank I build my own products: the app for my CrossFit gym,
+                and a sleep tracker for my family.
               </p>
 
               <div className="flex items-center gap-4 min-[375px]:gap-8 border-t border-[#e0e0e0] pt-8">
                 <div>
                   <span className="font-display text-4xl min-[375px]:text-5xl text-black block"><CountUp value={10} suffix="+" /></span>
-                  <span className="font-sans font-light text-[10px] text-[#999] tracking-[0.2em] uppercase">Years</span>
+                  <span className="font-sans font-light text-[10px] text-[#999] tracking-[0.08em] sm:tracking-[0.2em] uppercase">Years</span>
                 </div>
                 <div className="w-px h-12 bg-[#e0e0e0]" />
                 <div>
-                  <span className="font-display text-4xl min-[375px]:text-5xl text-black block"><CountUp value={30} suffix="+" /></span>
-                  <span className="font-sans font-light text-[10px] text-[#999] tracking-[0.2em] uppercase">Products</span>
+                  <span className="font-display text-4xl min-[375px]:text-5xl text-black block"><CountUp value={150} suffix="+" /></span>
+                  <span className="font-sans font-light text-[10px] text-[#999] tracking-[0.08em] sm:tracking-[0.2em] uppercase">Components</span>
                 </div>
                 <div className="w-px h-12 bg-[#e0e0e0]" />
                 <div>
-                  <span className="font-display text-4xl min-[375px]:text-5xl text-black block"><CountUp value={5} /></span>
-                  <span className="font-sans font-light text-[10px] text-[#999] tracking-[0.2em] uppercase">Industries</span>
+                  <span className="font-display text-4xl min-[375px]:text-5xl text-black block"><CountUp value={6} /></span>
+                  <span className="font-sans font-light text-[10px] text-[#999] tracking-[0.08em] sm:tracking-[0.2em] uppercase">Designers</span>
                 </div>
               </div>
             </ScrollReveal>
@@ -163,7 +162,7 @@ export default function Home() {
                     Tools
                   </h3>
                   <div className="flex flex-wrap gap-x-4 gap-y-2">
-                    {["Figma", "FigJam", "Framer", "Notion", "Miro", "Loom", "Linear"].map((tool) => (
+                    {["Figma", "FigJam", "Claude Code", "Cursor", "React", "Supabase", "Pendo"].map((tool) => (
                       <span key={tool} className="font-sans font-light text-sm text-[#999]">
                         {tool}
                       </span>
