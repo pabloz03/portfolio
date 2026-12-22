@@ -3,6 +3,13 @@ import Link from "next/link";
 import { caseStudies } from "@/lib/portfolioData";
 import { AnimatedMetrics } from "@/components/AnimatedMetrics";
 import { ScrollReveal } from "@/components/ScrollReveal";
+import { MaskedLines } from "@/components/MaskedLines";
+import { PinnedHero } from "@/components/PinnedHero";
+import { ScrubSteps } from "@/components/ScrubSteps";
+import { ScrubText } from "@/components/ScrubText";
+import { ScrollProgress } from "@/components/ScrollProgress";
+import { SyncDemo } from "@/components/SyncDemo";
+import { Walkthrough } from "@/components/Walkthrough";
 import { Footer } from "@/components/Footer";
 import { ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
@@ -35,71 +42,42 @@ export default async function CaseStudyPage({ params }: Props) {
 
   return (
     <main className="bg-white">
+      <ScrollProgress />
       {/* ── HERO ─────────────────────────────────────────────────────── */}
-      <section className="relative h-[70vh] min-h-[500px] flex items-end overflow-hidden bg-black">
-        {/* Generic hero background — grid + grain + index number */}
-        <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
-          {/* Fine grid */}
-          <svg className="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice">
-            <defs>
-              <pattern id={`grid-${cs.slug}`} width="64" height="64" patternUnits="userSpaceOnUse">
-                <path d="M 64 0 L 0 0 0 64" fill="none" stroke="white" strokeWidth="0.4" opacity="0.08"/>
-              </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill={`url(#grid-${cs.slug})`} />
-          </svg>
-
-          {/* Large faint index number */}
-          <div className="absolute inset-0 flex items-center justify-end pr-8 md:pr-16 pointer-events-none select-none">
-            <span className="font-display leading-none text-white" style={{ fontSize: "22vw", opacity: 0.04 }}>
-              {String(currentIndex + 1).padStart(2, "0")}
-            </span>
-          </div>
-
-          {/* Vertical accent lines */}
-          <div className="absolute top-0 left-0 w-px h-full bg-white/[0.05]" />
-          <div className="absolute top-0 right-1/3 w-px h-full bg-white/[0.04]" />
-
-          {/* Grain overlay */}
-          <div className="absolute inset-0 opacity-[0.06] grain-overlay" />
-        </div>
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/10" />
-
-        <div className="relative max-w-7xl mx-auto px-6 md:px-12 lg:px-24 pb-16 w-full">
-          <div className="flex flex-wrap gap-2 mb-6">
-            {cs.tags.map((tag) => (
-              <span
-                key={tag}
-                className="text-xs text-[#999] px-3 py-1 rounded-full border border-[#999]/30"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div>
-              <h1 className="font-display text-4xl md:text-6xl text-white leading-tight mb-3">
-                {cs.title}
-              </h1>
-              <p className="font-sans text-[#666] text-lg">{cs.subtitle}</p>
-            </div>
-            <div className="text-right">
-              <span className="font-display text-5xl md:text-6xl text-[#999] block">
-                {cs.hook.metric}
-              </span>
-            </div>
+      <PinnedHero media={cs.media} tone="dark">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24 h-full flex flex-col pt-24 lg:pt-0 lg:justify-center">
+          <div className="lg:max-w-[38vw]">
+            <ScrollReveal className="flex flex-wrap gap-2 mb-5">
+              {cs.tags.map((tag) => (
+                <span key={tag} className="text-xs text-[#b3b3b3] px-3 py-1 rounded-full border border-white/25">
+                  {tag}
+                </span>
+              ))}
+            </ScrollReveal>
+            <h1 className="font-display text-white leading-[0.95] text-6xl lg:text-[min(6vw,7rem)] mb-4">
+              <MaskedLines delay={0.06} lines={[{ text: cs.title }]} />
+            </h1>
+            <ScrollReveal delay={0.18}>
+              <p className="font-sans text-[#a3a3a3] text-base lg:text-lg">{cs.subtitle}</p>
+            </ScrollReveal>
+            <ScrollReveal delay={0.24}>
+              <span className="font-display block mt-4 lg:mt-8 text-3xl lg:text-5xl text-white">{cs.hook.metric}</span>
+            </ScrollReveal>
           </div>
         </div>
-      </section>
+      </PinnedHero>
 
       {/* ── HOOK STATEMENT ───────────────────────────────────────────── */}
-      <section className="py-16 px-6 md:px-12 lg:px-24 bg-[#f5f5f5]">
+      <section className="py-28 md:py-40 px-6 md:px-12 lg:px-24 bg-white">
         <div className="max-w-7xl mx-auto">
-          <p className="font-display text-xl md:text-2xl text-black leading-relaxed max-w-3xl">
-            {cs.hook.statement}
-          </p>
+          <ScrubText
+            text={cs.hook.statement}
+            className="font-display text-4xl md:text-6xl text-black leading-[1.1] max-w-5xl"
+          />
         </div>
       </section>
+
+      {cs.slug === "arrullo" && <SyncDemo />}
 
       {/* ── OVERVIEW STRIP ───────────────────────────────────────────── */}
       <section className="py-12 px-6 md:px-12 lg:px-24 border-b border-[#f5f5f5]">
@@ -156,7 +134,7 @@ export default async function CaseStudyPage({ params }: Props) {
               {cs.problem.insight}
             </p>
           </ScrollReveal>
-          <ScrollReveal delay={0.2}>
+          <ScrollReveal delay={0.06}>
             <div className="bg-[#f5f5f5] rounded-2xl p-10">
               <p className="font-sans text-xs tracking-[0.2em] text-[#666] uppercase mb-4">
                 Starting Baseline
@@ -186,7 +164,7 @@ export default async function CaseStudyPage({ params }: Props) {
 
           <div className="space-y-8 mt-12">
             {cs.discovery.keyInsights.map((insight, i) => (
-              <ScrollReveal key={i} delay={i * 0.1}>
+              <ScrollReveal key={i} delay={i * 0.06}>
                 <div className="flex gap-8 items-start border-b border-black/10 pb-8">
                   <span className="font-display text-5xl text-[#999] leading-none flex-shrink-0 w-12">
                     {String(i + 1).padStart(2, "0")}
@@ -216,25 +194,7 @@ export default async function CaseStudyPage({ params }: Props) {
             </p>
           </ScrollReveal>
 
-          <div className="mt-12 relative">
-            {cs.solution.architecture.map((step, i) => (
-              <ScrollReveal key={i} delay={i * 0.1}>
-                <div className="flex gap-8 items-start mb-8 last:mb-0">
-                  <div className="flex flex-col items-center flex-shrink-0">
-                    <div className="w-10 h-10 rounded-full bg-black text-white flex items-center justify-center font-sans text-sm font-medium">
-                      {i + 1}
-                    </div>
-                    {i < cs.solution.architecture.length - 1 && (
-                      <div className="w-px h-12 bg-[#f5f5f5] mt-2" />
-                    )}
-                  </div>
-                  <p className="font-sans text-black leading-relaxed pt-2.5">
-                    {step}
-                  </p>
-                </div>
-              </ScrollReveal>
-            ))}
-          </div>
+          <ScrubSteps steps={cs.solution.architecture} />
         </div>
       </section>
 
@@ -258,7 +218,7 @@ export default async function CaseStudyPage({ params }: Props) {
                 (i === cs.design.iterations.length - 1 &&
                   cs.design.iterations.length > 1);
               return (
-                <ScrollReveal key={i} delay={i * 0.1}>
+                <ScrollReveal key={i} delay={i * 0.06}>
                   <div
                     className={`rounded-2xl p-8 h-full ${
                       isFinal
@@ -280,7 +240,7 @@ export default async function CaseStudyPage({ params }: Props) {
                         </span>
                       )}
                     </div>
-                    <p className="font-sans text-[#666] text-sm leading-relaxed">
+                    <p className="font-sans text-[#a3a3a3] text-sm leading-relaxed">
                       {iter.rationale}
                     </p>
                   </div>
@@ -290,6 +250,8 @@ export default async function CaseStudyPage({ params }: Props) {
           </div>
         </div>
       </section>
+
+      {cs.gallery && <Walkthrough shots={cs.gallery} />}
 
       {/* ── IMPLEMENTATION ───────────────────────────────────────────── */}
       <section className="py-24 px-6 md:px-12 lg:px-24">
@@ -302,7 +264,7 @@ export default async function CaseStudyPage({ params }: Props) {
               {cs.implementation.specs}
             </p>
           </ScrollReveal>
-          <ScrollReveal delay={0.15}>
+          <ScrollReveal delay={0.06}>
             <p className="font-sans text-xs tracking-[0.2em] text-[#999] uppercase mb-4">
               Constraints &amp; Solutions
             </p>
@@ -327,7 +289,7 @@ export default async function CaseStudyPage({ params }: Props) {
 
           <AnimatedMetrics metrics={cs.outcomes.metrics} />
 
-          <ScrollReveal delay={0.3} className="mt-12">
+          <ScrollReveal delay={0.06} className="mt-12">
             <div className="bg-white rounded-2xl p-10 border border-[#f5f5f5]">
               <p className="font-sans text-xs tracking-[0.2em] text-[#999] uppercase mb-4">
                 Impact

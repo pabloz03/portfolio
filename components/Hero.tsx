@@ -1,38 +1,32 @@
 "use client";
 import { motion } from "framer-motion";
-import { staggerContainer, slideInUp, fadeIn } from "@/lib/animations";
+import { slideInUp, fadeIn } from "@/lib/animations";
+import { MaskedLines } from "@/components/MaskedLines";
+import { PinnedHero } from "@/components/PinnedHero";
+import { caseStudies, type ProjectMedia } from "@/lib/portfolioData";
 import { ArrowDown } from "lucide-react";
+
+const bySlug = (slug: string) => caseStudies.find((c) => c.slug === slug)!;
+const [guro, eyefly, nova, safeguard, arrullo] = ["guro-box", "eyefly-analytics", "nova-crm", "safeguard-pay", "arrullo"].map(bySlug);
+
+const media: ProjectMedia = {
+  accent: "#9aa7bd",
+  desktop: [guro, eyefly, nova, safeguard].map((c) => ({ ...c.media.desktop![0], ratio: 0.625 })),
+  phones: [guro, eyefly, nova, arrullo].map((c) => c.media.phones![0]),
+};
+const labels = [guro.title, eyefly.title, nova.title, `${safeguard.title} · ${arrullo.title}`];
 
 export function Hero() {
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden bg-white">
-      {/* Grain overlay */}
-      <div
-        className="absolute inset-0 opacity-[0.025] pointer-events-none grain-overlay"
-        aria-hidden="true"
-      />
-
-      {/* Background geometric accent */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-        <div className="absolute top-0 right-0 w-[40vw] h-[40vw] bg-[#f5f5f5] clip-corner" />
-        <motion.div
-          className="absolute bottom-0 left-0 w-px h-[60%] bg-black/10"
-          initial={{ scaleY: 0 }}
-          animate={{ scaleY: 1 }}
-          transition={{ duration: 1.2, delay: 0.8, ease: [0.76, 0, 0.24, 1] }}
-          style={{ transformOrigin: "bottom" }}
-        />
-      </div>
-
-      <div className="relative max-w-7xl mx-auto px-6 md:px-12 lg:px-24 pt-32 pb-24 w-full">
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          animate="visible"
-          className="max-w-5xl"
-        >
+    <PinnedHero
+      media={media}
+      tone="light"
+      labels={labels}
+    >
+      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24 pt-24 lg:pt-28 h-full">
+        <motion.div initial="hidden" animate="visible" className="lg:max-w-[44vw]">
           {/* Status */}
-          <motion.div variants={fadeIn} className="flex items-center gap-3 mb-12">
+          <motion.div variants={fadeIn} custom={0} className="flex items-center gap-3 mb-5 lg:mb-6">
             <div className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
             <span className="text-xs font-sans font-light text-[#666] tracking-[0.2em] uppercase">
               Available for Senior Design Roles
@@ -42,36 +36,38 @@ export function Hero() {
           {/* Label */}
           <motion.p
             variants={slideInUp}
-            className="text-xs font-sans font-light text-[#999] tracking-[0.3em] uppercase mb-6"
+            custom={0.05}
+            className="text-xs font-sans font-light text-[#6b6b6b] tracking-[0.18em] uppercase mb-4 lg:mb-6"
           >
             Pablo Rodriguez · Senior Product Designer · Guatemala City
           </motion.p>
 
           {/* Headline — Bebas Neue, massive */}
-          <motion.h1
-            variants={slideInUp}
-            className="font-display text-[18vw] sm:text-[14vw] md:text-[10vw] lg:text-[9vw] text-black leading-[0.92] tracking-tight mb-8 md:mb-10"
-          >
-            I design
-            <br />
-            <span className="text-[#e0e0e0]">products</span>
-            <br />
-            that move
-            <br />
-            metrics.
-          </motion.h1>
+          <h1 className="font-display text-[17vw] sm:text-[14vw] md:text-[10vw] lg:text-[min(9vw,12.8vh)] text-black leading-[0.92] tracking-tight mb-5 md:mb-10">
+            <MaskedLines
+              delay={0.05}
+              lines={[
+                { text: "I design" },
+                { text: "products", className: "text-[#c4c4c4]" },
+                { text: "that move" },
+                { text: "metrics." },
+              ]}
+            />
+          </h1>
 
           {/* Subhead — DM Sans light */}
           <motion.p
             variants={slideInUp}
-            className="text-sm md:text-base lg:text-lg font-sans font-light text-[#666] max-w-md leading-relaxed mb-10 md:mb-12 tracking-wide"
+            custom={0.3}
+            className="text-sm md:text-base lg:text-lg font-sans font-light text-[#666] max-w-md leading-relaxed mb-6 md:mb-12 lg:mb-8 tracking-wide"
           >
             10+ years turning ambiguous problems into measurable outcomes.
             Fintech, B2B SaaS, 0→1 products.
           </motion.p>
 
           {/* CTAs */}
-          <motion.div variants={slideInUp} className="flex flex-col sm:flex-row gap-4">
+          <motion.div variants={slideInUp}
+            custom={0.36} className="flex flex-row gap-3">
             <a
               href="#work"
               className="group inline-flex items-center gap-3 px-6 md:px-8 py-3.5 md:py-4 bg-black text-white font-sans font-light text-xs tracking-[0.2em] uppercase hover:bg-[#333] transition-all duration-300"
@@ -87,24 +83,7 @@ export function Hero() {
             </a>
           </motion.div>
         </motion.div>
-
-        {/* Scroll indicator */}
-        <motion.div
-          className="absolute bottom-12 right-12 hidden lg:flex flex-col items-center gap-3"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.5 }}
-        >
-          <motion.div
-            animate={{ y: [0, 10, 0] }}
-            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-            className="w-px h-20 bg-gradient-to-b from-black/30 to-transparent"
-          />
-          <span className="text-[10px] font-sans font-light text-[#999] tracking-[0.3em] uppercase -rotate-90 translate-y-10">
-            Scroll
-          </span>
-        </motion.div>
       </div>
-    </section>
+    </PinnedHero>
   );
 }

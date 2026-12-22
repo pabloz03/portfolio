@@ -1,44 +1,36 @@
-import type { Variants } from "framer-motion";
+import type { Transition, Variants } from "framer-motion";
 
+export const EASE_OUT = [0.16, 1, 0.3, 1] as const;
+export const EASE_IN = [0.7, 0, 0.84, 0] as const;
+export const EASE_IN_OUT = [0.65, 0, 0.35, 1] as const;
+
+/* ~1.6 Hz, ratio 0.7: arrivals settle with a small overshoot */
+export const SPRING: Transition = { type: "spring", stiffness: 110, damping: 15, mass: 1 };
+/* Pointer-following values */
+export const FOLLOW = { stiffness: 160, damping: 22, mass: 0.6 };
+
+export const STAGGER = 0.06;
+
+/* `custom` is the delay in seconds */
 export const fadeIn: Variants = {
   hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { duration: 0.6 } },
+  visible: (delay = 0) => ({ opacity: 1, transition: { duration: 0.35, ease: EASE_OUT, delay } }),
 };
 
 export const slideInUp: Variants = {
-  hidden: { opacity: 0, y: 40 },
-  visible: {
+  hidden: { opacity: 0, y: 28 },
+  visible: (delay = 0) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.7, ease: [0.25, 0.4, 0.25, 1] as const },
-  },
-};
-
-export const slideInLeft: Variants = {
-  hidden: { opacity: 0, x: -40 },
-  visible: { opacity: 1, x: 0, transition: { duration: 0.7 } },
+    transition: { y: { ...SPRING, delay }, opacity: { duration: 0.3, ease: EASE_OUT, delay } },
+  }),
 };
 
 export const scaleIn: Variants = {
-  hidden: { opacity: 0, scale: 0.95 },
-  visible: {
+  hidden: { opacity: 0, scale: 0.94 },
+  visible: (delay = 0) => ({
     opacity: 1,
     scale: 1,
-    transition: { duration: 0.6, ease: [0.25, 0.4, 0.25, 1] as const },
-  },
-};
-
-export const staggerContainer: Variants = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.1, delayChildren: 0.1 },
-  },
-};
-
-export const revealImage: Variants = {
-  hidden: { clipPath: "inset(100% 0 0 0)" },
-  visible: {
-    clipPath: "inset(0% 0 0 0)",
-    transition: { duration: 0.9, ease: [0.76, 0, 0.24, 1] as const },
-  },
+    transition: { scale: { ...SPRING, delay }, opacity: { duration: 0.3, ease: EASE_OUT, delay } },
+  }),
 };

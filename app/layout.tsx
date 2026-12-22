@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Bebas_Neue, DM_Sans } from "next/font/google";
 import { Navigation } from "@/components/Navigation";
+import { MotionProvider } from "@/components/MotionProvider";
 import "./globals.css";
 
 const bebasNeue = Bebas_Neue({
@@ -40,8 +41,10 @@ export default function RootLayout({
       className={`${bebasNeue.variable} ${dmSans.variable} scroll-smooth`}
     >
       <body className="bg-white text-black antialiased">
-        <Navigation />
-        {children}
+        <MotionProvider>
+          <Navigation />
+          {children}
+        </MotionProvider>
       </body>
     </html>
   );

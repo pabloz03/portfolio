@@ -51,11 +51,11 @@ export function AnimatedMetrics({ metrics }: AnimatedMetricsProps) {
           {metrics.map((metric, i) => (
             <tr
               key={metric.label}
-              className="border-b border-[#e0e0e0] transition-all duration-500"
+              className="border-b border-[#e0e0e0] transition-[opacity,transform] duration-300 ease-out"
               style={{
                 opacity: visible ? 1 : 0,
                 transform: visible ? "translateY(0)" : "translateY(12px)",
-                transitionDelay: `${i * 100}ms`,
+                transitionDelay: `${i * 60}ms`,
               }}
             >
               <td className="py-5 pr-6 font-sans font-light text-sm text-black">

@@ -2,6 +2,9 @@ import { Hero } from "@/components/Hero";
 import { CaseStudyCard } from "@/components/CaseStudyCard";
 import { Footer } from "@/components/Footer";
 import { ScrollReveal } from "@/components/ScrollReveal";
+import { MaskedLines } from "@/components/MaskedLines";
+import { ScrubText } from "@/components/ScrubText";
+import { CountUp } from "@/components/CountUp";
 import { caseStudies } from "@/lib/portfolioData";
 import { SITE_CONFIG } from "@/lib/constants";
 
@@ -54,15 +57,15 @@ export default function Home() {
               Selected Work
             </p>
             <h2 className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-black leading-tight">
-              Six projects.
-              <br />
-              <span className="text-[#ccc]">Measurable results.</span>
+              <MaskedLines
+                lines={[{ text: "Eight projects." }, { text: "Measurable results.", className: "text-[#c4c4c4]" }]}
+              />
             </h2>
           </ScrollReveal>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16">
-            {ordered.map((cs, i) => (
-              <CaseStudyCard key={cs.id} caseStudy={cs} index={i} />
+            {ordered.map((cs) => (
+              <CaseStudyCard key={cs.id} caseStudy={cs} />
             ))}
           </div>
         </div>
@@ -76,15 +79,13 @@ export default function Home() {
               How I Work
             </p>
             <h2 className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-black leading-tight">
-              Process,
-              <br />
-              not magic.
+              <MaskedLines lines={[{ text: "Process," }, { text: "not magic." }]} />
             </h2>
           </ScrollReveal>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-0 border-t border-black">
             {processSteps.map((step, i) => (
-              <ScrollReveal key={step.number} delay={i * 0.15}>
+              <ScrollReveal key={step.number} delay={i * 0.06}>
                 <div className={`pt-10 pb-10 ${i < processSteps.length - 1 ? "border-b md:border-b-0 border-[#e0e0e0]" : ""} ${i < 2 ? "md:border-r md:border-[#e0e0e0] md:pr-10" : ""} ${i > 0 ? "md:pl-10" : ""}`}>
                   <span className="font-display text-7xl text-[#e0e0e0] block mb-6">
                     {step.number}
@@ -113,9 +114,7 @@ export default function Home() {
               <h2 className="font-display text-5xl md:text-6xl text-black leading-tight mb-8">
                 Clarity is a design decision.
               </h2>
-              <p className="font-sans font-light text-[#666] leading-relaxed mb-6 text-sm">
-                {SITE_CONFIG.bio}
-              </p>
+              <ScrubText text={SITE_CONFIG.bio} className="font-sans text-xl md:text-2xl text-black leading-relaxed mb-6" />
               <p className="font-sans font-light text-[#666] leading-relaxed mb-10 text-sm">
                 I&apos;ve led design for products across fintech, healthcare, and
                 real estate tech — always anchored in user research and shipped
@@ -125,23 +124,23 @@ export default function Home() {
 
               <div className="flex items-center gap-8 border-t border-[#e0e0e0] pt-8">
                 <div>
-                  <span className="font-display text-5xl text-black block">10+</span>
+                  <span className="font-display text-5xl text-black block"><CountUp value={10} suffix="+" /></span>
                   <span className="font-sans font-light text-[10px] text-[#999] tracking-[0.2em] uppercase">Years</span>
                 </div>
                 <div className="w-px h-12 bg-[#e0e0e0]" />
                 <div>
-                  <span className="font-display text-5xl text-black block">30+</span>
+                  <span className="font-display text-5xl text-black block"><CountUp value={30} suffix="+" /></span>
                   <span className="font-sans font-light text-[10px] text-[#999] tracking-[0.2em] uppercase">Products</span>
                 </div>
                 <div className="w-px h-12 bg-[#e0e0e0]" />
                 <div>
-                  <span className="font-display text-5xl text-black block">5</span>
+                  <span className="font-display text-5xl text-black block"><CountUp value={5} /></span>
                   <span className="font-sans font-light text-[10px] text-[#999] tracking-[0.2em] uppercase">Industries</span>
                 </div>
               </div>
             </ScrollReveal>
 
-            <ScrollReveal delay={0.2}>
+            <ScrollReveal delay={0.06}>
               <div className="space-y-8">
                 <div>
                   <h3 className="font-sans font-light text-[10px] tracking-[0.25em] text-[#999] uppercase mb-5 border-b border-[#e0e0e0] pb-3">

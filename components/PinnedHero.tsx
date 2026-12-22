@@ -1,0 +1,98 @@
+"use client";
+import { useEffect, useRef } from "react";
+import { animate, motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
+import { DeviceScene } from "@/components/Devices";
+import type { ProjectMedia } from "@/lib/portfolioData";
+import { SPRING } from "@/lib/animations";
+
+interface PinnedHeroProps {
+  media: ProjectMedia;
+  tone: "light" | "dark";
+  /** One label per screen, shown while that screen is active */
+  labels?: string[];
+  children: React.ReactNode;
+}
+
+const range = (v: number, a: number, b: number) => Math.min(1, Math.max(0, (v - a) / (b - a)));
+const smooth = (t: number) => t * t * (3 - 2 * t);
+
+function Label({ i, step, text }: { i: number; step: MotionValue<number>; text: string }) {
+  const opacity = useTransform(step, (s) => 1 - range(Math.abs(s - i), 0.3, 0.5));
+  const y = useTransform(step, (s) => (i - s) * 24);
+  return (
+    <motion.span className="absolute inset-x-0 text-center" style={{ opacity, y }}>
+      {text}
+    </motion.span>
+  );
+}
+
+/* Copy first. On scroll the devices take the centre, grow and play their screens */
+export function PinnedHero({ media, tone, labels, children }: PinnedHeroProps) {
+  const ref = useRef<HTMLElement>(null);
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const eased = useSpring(scrollYProgress, { stiffness: 220, damping: 40, mass: 0.4 });
+  const p = useTransform(eased, (v) => (reduced ? 0 : v));
+
+  const count = Math.max(media.desktop?.length ?? 1, 1);
+  const tall = (media.desktop?.[0].ratio ?? 0) > 0.7;
+  const long = tall || count > 1;
+  const grow = long ? 0.4 : 0.75;
+
+  const open = useMotionValue(0);
+  useEffect(() => {
+    const c = animate(open, 1, { ...SPRING, damping: 20, delay: 0.25 });
+    return () => c.stop();
+  }, [open]);
+
+  const move = useTransform(p, (v) => smooth(range(v, 0.02, grow)));
+  const play = useTransform(p, (v) => range(v, grow, 0.96));
+  const step = useTransform(play, (v) => v * (count - 1));
+  const textOpacity = useTransform(p, (v) => 1 - range(v, 0.02, grow * 0.45));
+  const textY = useTransform(p, (v) => -120 * range(v, 0, grow * 0.6));
+  const visibility = useTransform(textOpacity, (v) => (v < 0.02 ? "hidden" : "visible"));
+  const dark = tone === "dark";
+
+  return (
+    <section
+      ref={ref}
+      className={`relative motion-reduce:!h-screen ${count > 2 ? "h-[380vh]" : long ? "h-[280vh]" : "h-[190vh]"} ${dark ? "bg-black" : "bg-[#f3f4f6]"}`}
+    >
+      <div className="sticky top-0 h-screen min-h-[600px] overflow-hidden">
+        <motion.div
+          className={`absolute left-1/2 top-1/2 w-[min(88vw,118vh)] will-change-transform lg:[--x0:23vw] lg:[--y0:2vh] lg:[--s0:0.58] [--x0:0vw] [--s0:0.95] ${dark ? "[--y0:26vh]" : "[--y0:max(38vh,345px)]"}`}
+          style={
+            {
+              "--p": move,
+              transform:
+                "translate(calc(-50% + var(--x0) * (1 - var(--p))), calc(-50% + var(--y0) * (1 - var(--p)))) scale(calc(var(--s0) + (1 - var(--s0)) * var(--p)))",
+            } as unknown as React.CSSProperties
+          }
+        >
+          <div
+            aria-hidden="true"
+            className="absolute inset-[6%] rounded-full blur-[90px]"
+            style={{ background: media.accent, opacity: dark ? 0.4 : 0.28 }}
+          />
+          <DeviceScene media={media} open={open} step={step} pan={play} spread={media.desktop ? undefined : move} priority />
+        </motion.div>
+
+        {labels && (
+          <motion.div
+            aria-hidden="true"
+            className="absolute inset-x-0 bottom-[4vh] h-10 font-display text-3xl text-black"
+            style={{ opacity: move }}
+          >
+            {labels.map((text, i) => (
+              <Label key={text} i={i} step={step} text={text} />
+            ))}
+          </motion.div>
+        )}
+
+        <motion.div className="relative h-full" style={{ opacity: textOpacity, y: textY, visibility }}>
+          {children}
+        </motion.div>
+      </div>
+    </section>
+  );
+}

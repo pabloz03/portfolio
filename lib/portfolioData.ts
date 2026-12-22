@@ -1,3 +1,19 @@
+export interface Screen {
+  src: string;
+  alt: string;
+  /** height / width */
+  ratio: number;
+}
+
+export interface ProjectMedia {
+  accent: string;
+  desktop?: Screen[];
+  phones?: Screen[];
+}
+
+const desktop = (name: string, alt: string, ratio = 0.625): Screen => ({ src: `/images/screens/${name}.webp`, alt, ratio });
+const phone = (name: string, alt: string): Screen => ({ src: `/images/screens/${name}.webp`, alt, ratio: 844 / 390 });
+
 export interface CaseStudy {
   id: string;
   slug: string;
@@ -5,7 +21,7 @@ export interface CaseStudy {
   subtitle: string;
   hook: { metric: string; statement: string };
   tags: string[];
-  heroImage: string;
+  media: ProjectMedia;
   year: string;
   role: string;
   timeline: string;
@@ -19,6 +35,7 @@ export interface CaseStudy {
     metrics: { label: string; before: string; after: string; delta: string }[];
     impact: string;
   };
+  gallery?: { src: string; caption: string; title: string; body: string }[];
   featured: boolean;
 }
 
@@ -30,7 +47,7 @@ export const caseStudies: CaseStudy[] = [
     subtitle: "From Buried Feature to Standalone Platform",
     hook: { metric: "+35% Leads", statement: "Transformed a payment protection service buried 4 clicks deep into a standalone platform — increasing conversions by 175% and cutting bounce rate in half in 16 weeks." },
     tags: ["Product Strategy", "UX Research", "Information Architecture", "Conversion Optimization"],
-    heroImage: "/images/cases/gif-1.gif",
+    media: { accent: "#6a1be0", desktop: [desktop("safeguard-desktop", "Safeguard Pay website", 3177 / 1600)] },
     year: "2024",
     role: "Lead Product Designer & UX Strategist",
     timeline: "16 weeks — Discovery to Launch",
@@ -91,7 +108,7 @@ export const caseStudies: CaseStudy[] = [
     subtitle: "Design System Built and Maintained for Banrural — Powering Banking Platforms Across 5 Business Areas",
     hook: { metric: "5 Business Areas", statement: "Founded Aurora from zero in 2025 — no design system existed at Banrural before this initiative. 150+ components on a semantic token architecture now power 5 business areas, from personal banking to external vendor work." },
     tags: ["Design Systems", "Component Architecture", "Cross-team Adoption"],
-    heroImage: "/images/case-aurora.svg",
+    media: { accent: "#f28a05", desktop: [desktop("aurora-desktop", "Aurora Core, the Banrural design system")] },
     year: "2025 – Present",
     role: "Design Systems Founder & Lead",
     timeline: "Ongoing — founded 2025 from zero, actively maintained",
@@ -147,7 +164,7 @@ export const caseStudies: CaseStudy[] = [
     subtitle: "CrossFit Management Ecosystem — Athlete App, Admin Dashboard & Landing Page",
     hook: { metric: "-70% Admin Time", statement: "Designed three interconnected products for a CrossFit gym in 8 weeks — half the typical timeline — using AI-enhanced workflows. Coaches reclaimed 10+ hours weekly. Member churn dropped 23%." },
     tags: ["0→1 Product", "Mobile App Design", "Admin Dashboard", "AI-Enhanced Workflow"],
-    heroImage: "/images/case-guro.png",
+    media: { accent: "#cfe832", desktop: [desktop("guro-desktop", "GURO Box landing page")], phones: [phone("guro-phone", "GURO Box athlete app sign-in")] },
     year: "2024",
     role: "Lead Product Designer, UX Researcher, AI Workflow Specialist",
     timeline: "8 weeks — Discovery to Launch",
@@ -206,7 +223,7 @@ export const caseStudies: CaseStudy[] = [
     subtitle: "Real Estate Intelligence Dashboard — Zero to Launch",
     hook: { metric: "-85% Report Time", statement: "Designed a B2B analytics dashboard turning 47 raw data points into actionable sales intelligence — cutting weekly reporting from 6+ hours to under 1 hour and lifting lead conversion 40%." },
     tags: ["0→1 Product", "Data Visualization", "B2B SaaS", "Real Estate Tech"],
-    heroImage: "/images/cases/eyefly-analytics/hero.png",
+    media: { accent: "#16bccd", desktop: [desktop("eyefly-desktop", "Eyefly analytics dashboard", 1803 / 1600)], phones: [phone("eyefly-phone", "Eyefly analytics on mobile")] },
     year: "2023",
     role: "Lead Product Designer, UX Researcher, Data Visualization Specialist",
     timeline: "12 weeks — Discovery to MVP Launch",
@@ -260,13 +277,75 @@ export const caseStudies: CaseStudy[] = [
     featured: true,
   },
   {
+    id: "arrullo",
+    slug: "arrullo",
+    title: "Arrullo",
+    subtitle: "Baby Sleep Tracker for Two Caregivers — Installable PWA",
+    hook: { metric: "2 Parents, 1 Timer", statement: "A personal product built for my own family: one live nap timer shared by both parents, push notifications when a nap starts or ends, and sleep-window predictions." },
+    tags: ["0→1 Product", "PWA", "Real-time", "AI-Assisted Build"],
+    media: { accent: "#f5b567", phones: [phone("arrullo-today", "Arrullo next nap prediction"), phone("arrullo-timer", "Arrullo live timer"), phone("arrullo-analysis", "Arrullo sleep analysis")] },
+    year: "2026",
+    role: "Product Designer & Builder",
+    timeline: "December 2026",
+    team: ["Solo project", "Built with AI assistance (Claude)"],
+    problem: {
+      context: "Two parents share the care of one baby, but each one only knows what they saw. Is the baby asleep, since when, and when is the next nap due?",
+      insight: "A sleep log is only useful if both caregivers see the same state at the same moment, without having to ask each other.",
+      baseline: "One baby · two caregivers · no shared, live view of sleep",
+    },
+    discovery: {
+      research: "First-hand use case as a parent, with existing sleep trackers such as Huckleberry and Napper as references.",
+      keyInsights: [
+        "The primary question is \"when is the next nap?\", so the prediction leads the home screen",
+        "Both parents can start the same nap, so the system must resolve the conflict instead of duplicating it",
+        "Logs are often late or wrong, so every record and start time must be editable",
+        "Sleep patterns change with age, so wake windows cannot stay fixed",
+      ],
+    },
+    solution: {
+      approach: "An installable web app with one shared state per family, synced in real time and backed by server-side reminders.",
+      architecture: [
+        "Family linking — 6-character code or QR, up to 6 caregivers",
+        "Shared live timer — start, pause and finish a nap or night from any phone",
+        "Web Push — start and end alerts, plus reminders scheduled on the server",
+        "Analysis — 7-day trends, typical times and automatic wake-window adjustment",
+        "Guidance — 2-to-1 nap transition guide and sleep regression detection",
+      ],
+    },
+    design: {
+      direction: "Calm, dark and one-handed. Built to be read at a glance, at night.",
+      iterations: [
+        { title: "V1: Interactive prototype", rationale: "A working artifact to validate the shared timer, notifications and analysis before building the product." },
+        { title: "V2: Installable PWA (Final)", rationale: "Real push notifications, family linking, record editing and a 24-hour actual vs. predicted timeline." },
+      ],
+    },
+    implementation: {
+      specs: "React PWA on Supabase (database, real-time and edge functions) with Web Push and scheduled server jobs. Screens show fictional demo data.",
+      constraints: "An iOS 26 bug gave the installed app a viewport shorter than the screen. Solved in CSS by making the document at least as tall as the screen.",
+    },
+    outcomes: {
+      metrics: [
+        { label: "Shared Nap Timer", before: "None", after: "Live", delta: "Both phones" },
+        { label: "Nap Alerts", before: "Ask each other", after: "Push", delta: "Automatic" },
+        { label: "Wake Windows", before: "Fixed", after: "Adaptive", delta: "14-day data" },
+      ],
+      impact: "Arrullo is live and installable: one shared source of truth for both caregivers.",
+    },
+    gallery: [
+      { src: "/images/screens/arrullo-today.webp", caption: "Today screen with the next nap prediction", title: "The next nap, first.", body: "The ring counts down to the next nap. It answers the main question before any other data." },
+      { src: "/images/screens/arrullo-timer.webp", caption: "Live nap timer shared between caregivers", title: "One nap, one timer.", body: "Pause, finish or correct the start time from any linked phone. A suggested end time keeps the day on track." },
+      { src: "/images/screens/arrullo-analysis.webp", caption: "Analysis screen with 7 days of sleep and typical times", title: "Patterns, not guesses.", body: "Seven days of sleep, typical times and the real wake window. Automatic adjustment uses the last 14 days." },
+    ],
+    featured: true,
+  },
+  {
     id: "workplace-well",
     slug: "workplace-well",
     title: "WorkplaceWell",
     subtitle: "Mental Wellness & Team Engagement for Remote Teams",
     hook: { metric: "78% More Connected", statement: "Designed a remote wellness platform helping 78% of users feel more connected and 60% report reduced stress — by embedding 2-minute activities into existing workflows instead of building another standalone app." },
     tags: ["UX Research", "Product Design", "Mental Wellness", "Remote Work"],
-    heroImage: "/images/case-5.jpg",
+    media: { accent: "#6cc3ee", desktop: [desktop("workplace-desktop", "WorkplaceWell dashboard"), desktop("workplace-desktop-2", "WorkplaceWell meditation session")] },
     year: "2023",
     role: "Product Designer",
     timeline: "10 weeks",
@@ -324,7 +403,7 @@ export const caseStudies: CaseStudy[] = [
     subtitle: "Custom Order Management That Eliminated Phone-Based Tracking",
     hook: { metric: "+80% Productivity", statement: "Designed and built a custom CRM for MultiMega Servicios — centralizing order tracking, cutting phone inquiries 30%, and boosting team productivity 80% through real-time client self-service." },
     tags: ["CRM Design", "Order Management", "UX Strategy", "Productivity Tools", "Web Development"],
-    heroImage: "/images/case-2.jpg",
+    media: { accent: "#0067b1", desktop: [desktop("multimega-desktop", "MultiMega admin sign-in")], phones: [phone("multimega-phone", "MultiMega client sign-in")] },
     year: "2023",
     role: "UX Designer & Front-End Developer",
     timeline: "12 weeks",
@@ -381,7 +460,7 @@ export const caseStudies: CaseStudy[] = [
     subtitle: "Order Tracking & Client Communication Platform Redesign",
     hook: { metric: "+65% Satisfaction", statement: "Redesigned NovaHome's order management — giving clients self-service tracking and staff centralized workflows — lifting satisfaction 65% and cutting manual inquiries 30% from day one." },
     tags: ["CRM Design", "Order Tracking", "UX Strategy", "Productivity Tools", "Front-End Dev"],
-    heroImage: "/images/case-3.jpg",
+    media: { accent: "#4f46e5", desktop: [desktop("nova-desktop", "NovaHome customer list")], phones: [phone("nova-phone", "NovaHome order search")] },
     year: "2022",
     role: "UX/UI Designer & Front-End Developer",
     timeline: "10 weeks",
