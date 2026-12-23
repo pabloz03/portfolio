@@ -33,6 +33,17 @@ export function Navigation() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [menuOpen]);
+
   // Close menu on resize to desktop
   useEffect(() => {
     const onResize = () => {
@@ -45,6 +56,7 @@ export function Navigation() {
   return (
     <>
       <nav
+        aria-label="Main"
         key={pathname}
         className={`fixed top-0 left-0 right-0 z-50 px-6 md:px-12 lg:px-24 transition-all duration-300 ${
           scrolled || menuOpen
@@ -64,13 +76,13 @@ export function Navigation() {
           {/* Desktop links */}
           <div className="hidden md:flex items-center gap-8">
             {NAV_LINKS.map((link) => (
-              <a
+              <Link
                 key={link.label}
                 href={link.href}
                 className={`text-xs font-sans transition-colors duration-200 tracking-[0.15em] uppercase ${onDark ? "text-white/80 hover:text-white" : "text-[#666] hover:text-black"}`}
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
           </div>
 
@@ -87,6 +99,8 @@ export function Navigation() {
               className={`md:hidden p-3 -mr-3 ${onDark ? "text-white" : "text-black"}`}
               onClick={() => setMenuOpen((v) => !v)}
               aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
             >
               {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -102,18 +116,19 @@ export function Navigation() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
+            id="mobile-menu"
             className="fixed inset-0 z-40 bg-white flex flex-col pt-24 px-6"
           >
-            <nav className="flex flex-col gap-0 border-t border-[#e0e0e0]">
+            <nav aria-label="Mobile" className="flex flex-col gap-0 border-t border-[#e0e0e0]">
               {NAV_LINKS.map((link) => (
-                <a
+                <Link
                   key={link.label}
                   href={link.href}
                   onClick={() => setMenuOpen(false)}
                   className="py-6 border-b border-[#e0e0e0] font-display text-4xl text-black tracking-widest hover:opacity-50 transition-opacity"
                 >
                   {link.label}
-                </a>
+                </Link>
               ))}
               <a
                 href={`mailto:${SITE_CONFIG.email}`}
@@ -125,7 +140,7 @@ export function Navigation() {
             </nav>
 
             <div className="mt-auto pb-12">
-              <p className="font-sans font-light text-xs text-[#999] tracking-widest uppercase">
+              <p className="font-sans text-xs text-[#6b6b6b] tracking-widest uppercase">
                 Guatemala City, Guatemala
               </p>
             </div>

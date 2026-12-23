@@ -1,5 +1,6 @@
 export const SITE_CONFIG = {
   name: "Pablo Rodriguez",
+  url: "https://pablo-design.me",
   title: "Product Design Lead",
   location: "Guatemala City, Guatemala",
   email: "pablo.rodriguez0331@gmail.com",

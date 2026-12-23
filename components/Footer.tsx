@@ -17,7 +17,7 @@ export function Footer() {
               <br />
               to solve.
             </h2>
-            <div className="flex items-center gap-2 text-[#666] text-xs font-sans font-light tracking-[0.15em] uppercase">
+            <div className="flex items-center gap-2 text-[#a3a3a3] text-xs font-sans tracking-[0.15em] uppercase">
               <div className="w-1.5 h-1.5 rounded-full bg-green-500" />
               <span>Open to conversations</span>
             </div>
@@ -26,10 +26,10 @@ export function Footer() {
           <div className="flex flex-col justify-end gap-5">
             <a
               href={`mailto:${SITE_CONFIG.email}`}
-              className="group inline-flex items-center gap-3 text-white hover:text-[#999] transition-colors duration-200"
+              className="group inline-flex items-center gap-3 text-white hover:text-[#a3a3a3] transition-colors duration-200"
             >
               <Mail className="w-4 h-4" />
-              <span className="font-sans font-light text-sm tracking-wide">
+              <span className="font-sans text-sm tracking-wide">
                 {SITE_CONFIG.email}
               </span>
             </a>
@@ -37,16 +37,16 @@ export function Footer() {
               href={SITE_CONFIG.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-3 text-white hover:text-[#999] transition-colors duration-200"
+              className="group inline-flex items-center gap-3 text-white hover:text-[#a3a3a3] transition-colors duration-200"
             >
               <ExternalLink className="w-4 h-4" />
-              <span className="font-sans font-light text-sm tracking-wide">
+              <span className="font-sans text-sm tracking-wide">
                 LinkedIn
               </span>
             </a>
-            <div className="inline-flex items-center gap-3 text-[#666]">
+            <div className="inline-flex items-center gap-3 text-[#a3a3a3]">
               <MapPin className="w-4 h-4" />
-              <span className="font-sans font-light text-sm tracking-wide">
+              <span className="font-sans text-sm tracking-wide">
                 {SITE_CONFIG.location}
               </span>
             </div>
@@ -54,10 +54,10 @@ export function Footer() {
         </div>
 
         <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-          <p className="font-display text-sm text-[#666] tracking-widest">
+          <p className="font-display text-sm text-[#a3a3a3] tracking-widest">
             Pablo Rodriguez — Product Design Lead
           </p>
-          <p className="font-sans font-light text-[#666] text-xs tracking-wide">
+          <p className="font-sans text-[#a3a3a3] text-xs tracking-wide">
             &copy; {year}
           </p>
         </div>

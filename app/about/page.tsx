@@ -5,7 +5,14 @@ import { SITE_CONFIG } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "About — Pablo Rodriguez",
-  description: SITE_CONFIG.bio,
+  description: "Ten years in product design. I lead mobile banking design at Banrural and founded the Aurora design system.",
+  alternates: { canonical: "/about" },
+  openGraph: {
+    title: "About — Pablo Rodriguez",
+    description: "I lead mobile banking design at Banrural and founded the Aurora design system.",
+    url: "/about",
+    images: [{ url: "/og/home.jpg", width: 1200, height: 630, alt: "Pablo Rodriguez, Product Design Lead" }],
+  },
 };
 
 const skills = [
@@ -50,28 +57,28 @@ export default function AboutPage() {
       {/* ── INTRO ────────────────────────────────────────────────────── */}
       <section className="py-24 px-6 md:px-12 lg:px-24">
         <div className="max-w-7xl mx-auto">
-          <ScrollReveal className="mb-4">
-            <p className="font-sans font-light text-[10px] tracking-[0.3em] text-[#999] uppercase">
+          <div className="rise mb-4">
+            <p className="font-sans text-xs tracking-[0.18em] text-[#6b6b6b] uppercase">
               About
             </p>
-          </ScrollReveal>
-          <ScrollReveal delay={0.1} className="mb-16">
+          </div>
+          <div className="rise mb-16" style={{ "--d": "0.06s" } as React.CSSProperties}>
             <h1 className="font-display text-6xl md:text-8xl text-black leading-[1.0] tracking-tight max-w-4xl">
               I lead a design team, and I still build.
             </h1>
-          </ScrollReveal>
+          </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
             <ScrollReveal>
-              <p className="font-sans font-light text-[#666] leading-relaxed mb-6 text-sm">
+              <p className="font-sans text-[#666] leading-relaxed mb-6 text-base">
                 {SITE_CONFIG.bio}
               </p>
-              <p className="font-sans font-light text-[#666] leading-relaxed mb-6 text-sm">
+              <p className="font-sans text-[#666] leading-relaxed mb-6 text-base">
                 Banking is a good test for a designer. People check their balance in a
                 hurry, send money to family and worry about mistakes. My job is to make
                 each step clear, and to help six designers do the same.
               </p>
-              <p className="font-sans font-light text-[#666] leading-relaxed text-sm">
+              <p className="font-sans text-[#666] leading-relaxed text-base">
                 I also run a CrossFit gym in Guatemala City and build its app. I made a
                 sleep tracker for my family. I like to own a problem from the first
                 question to the working product.
@@ -92,7 +99,7 @@ export default function AboutPage() {
                     <span className="font-display text-4xl sm:text-5xl text-black block mb-1">
                       {stat.value}
                     </span>
-                    <span className="font-sans font-light text-[10px] text-[#999] tracking-[0.08em] sm:tracking-[0.2em] uppercase">
+                    <span className="font-sans text-xs text-[#6b6b6b] tracking-[0.08em] sm:tracking-[0.2em] uppercase">
                       {stat.label}
                     </span>
                   </div>
@@ -100,22 +107,22 @@ export default function AboutPage() {
               </div>
 
               <div className="border border-[#e0e0e0] p-6">
-                <p className="font-sans font-light text-[10px] tracking-[0.2em] text-[#999] uppercase mb-3">
+                <p className="font-sans text-xs tracking-[0.2em] text-[#6b6b6b] uppercase mb-3">
                   Currently
                 </p>
                 <div className="flex items-center gap-2 mb-2">
                   <div className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
-                  <p className="font-sans font-light text-sm text-black">
+                  <p className="font-sans text-sm text-black">
                     Leading mobile banking design at Banrural
                   </p>
                 </div>
                 <div className="flex items-center gap-2 mb-2">
                   <div className="w-1.5 h-1.5 rounded-full bg-blue-500" />
-                  <p className="font-sans font-light text-sm text-black">
+                  <p className="font-sans text-sm text-black">
                     Studying a Master&apos;s in Animation and Illustration at ESDESIGN Barcelona
                   </p>
                 </div>
-                <p className="font-sans font-light text-xs text-[#999] mt-1">
+                <p className="font-sans text-xs text-[#6b6b6b] mt-1">
                   {SITE_CONFIG.location}
                 </p>
               </div>
@@ -128,7 +135,7 @@ export default function AboutPage() {
       <section className="py-24 px-6 md:px-12 lg:px-24 bg-[#f5f5f5]">
         <div className="max-w-7xl mx-auto">
           <ScrollReveal className="mb-16">
-            <p className="font-sans font-light text-[10px] tracking-[0.3em] text-[#999] uppercase mb-6">
+            <p className="font-sans text-xs tracking-[0.18em] text-[#6b6b6b] uppercase mb-6">
               Expertise
             </p>
             <h2 className="font-display text-6xl md:text-7xl text-black leading-tight">
@@ -138,12 +145,12 @@ export default function AboutPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-[#e0e0e0]">
             {skills.map((skill, i) => (
-              <ScrollReveal key={skill.name} delay={i * 0.08}>
+              <ScrollReveal key={skill.name} delay={(i % 3) * 0.06}>
                 <div className="bg-white p-8 h-full">
                   <h3 className="font-display text-2xl text-black mb-3">
                     {skill.name}
                   </h3>
-                  <p className="font-sans font-light text-sm text-[#666] leading-relaxed">
+                  <p className="font-sans text-base text-[#666] leading-relaxed">
                     {skill.desc}
                   </p>
                 </div>
@@ -157,7 +164,7 @@ export default function AboutPage() {
       <section className="py-24 px-6 md:px-12 lg:px-24 bg-white">
         <div className="max-w-7xl mx-auto">
           <ScrollReveal className="mb-16">
-            <p className="font-sans font-light text-[10px] tracking-[0.3em] text-[#999] uppercase mb-6">
+            <p className="font-sans text-xs tracking-[0.18em] text-[#6b6b6b] uppercase mb-6">
               Experience
             </p>
             <h2 className="font-display text-6xl md:text-7xl text-black leading-tight">
@@ -167,10 +174,10 @@ export default function AboutPage() {
 
           <div className="space-y-0">
             {experience.map((exp, i) => (
-              <ScrollReveal key={i} delay={i * 0.1}>
+              <ScrollReveal key={i} delay={(i % 3) * 0.06}>
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-6 py-10 border-b border-[#e0e0e0]">
                   <div>
-                    <p className="font-sans font-light text-xs text-[#999] tracking-wide">
+                    <p className="font-sans text-xs text-[#6b6b6b] tracking-wide">
                       {exp.year}
                     </p>
                   </div>
@@ -178,10 +185,10 @@ export default function AboutPage() {
                     <h3 className="font-display text-2xl text-black mb-1">
                       {exp.title}
                     </h3>
-                    <p className="font-sans font-light text-xs text-[#999] mb-3 tracking-wide">
+                    <p className="font-sans text-xs text-[#6b6b6b] mb-3 tracking-wide">
                       {exp.company}
                     </p>
-                    <p className="font-sans font-light text-sm text-[#666] leading-relaxed">
+                    <p className="font-sans text-base text-[#666] leading-relaxed">
                       {exp.desc}
                     </p>
                   </div>

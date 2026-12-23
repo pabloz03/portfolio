@@ -78,6 +78,30 @@
   }
 }
 
+/* First-screen text: visible without waiting for JavaScript */
+.rise {
+  animation: rise 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation-delay: var(--d, 0s);
+}
+
+.line-rise {
+  animation: line-rise 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@keyframes line-rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -125,4 +149,9 @@ body {
     animation: none !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 3px;
 }

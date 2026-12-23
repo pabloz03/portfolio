@@ -52,7 +52,7 @@ export function PinnedHero({ media, tone, labels, children }: PinnedHeroProps) {
   return (
     <section
       ref={ref}
-      className={`relative motion-reduce:!h-svh ${count > 2 ? "h-[380svh]" : long ? "h-[280svh]" : "h-[190svh]"} ${dark ? "bg-black" : "bg-[#f3f4f6]"}`}
+      className={`relative motion-reduce:!h-svh ${count > 2 ? "h-[330svh]" : long ? "h-[280svh]" : "h-[190svh]"} ${dark ? "bg-black" : "bg-[#f3f4f6]"}`}
     >
       <div className="sticky top-0 h-svh overflow-hidden">
         <motion.div

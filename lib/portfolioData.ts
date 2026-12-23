@@ -5,6 +5,13 @@ export interface Screen {
   ratio: number;
 }
 
+export interface Detail {
+  src: string;
+  alt: string;
+  title: string;
+  body: string;
+}
+
 export interface ProjectMedia {
   accent: string;
   desktop?: Screen[];
@@ -36,6 +43,7 @@ export interface CaseStudy {
     impact: string;
   };
   gallery?: { src: string; caption: string; title: string; body: string }[];
+  details?: Detail[];
   featured: boolean;
 }
 
@@ -155,6 +163,11 @@ export const caseStudies: CaseStudy[] = [
       ],
       impact: "Prospects arrived at the first sales call already informed, and sales cycles got shorter.",
     },
+    details: [
+      { src: "/images/details/safeguard-1.webp", alt: "Payroll table with five steps and three countries", title: "The product, before the promise", body: "The first screen shows a real payroll run. Visitors see what they would use, not a stock illustration." },
+      { src: "/images/details/safeguard-2.webp", alt: "Payroll status for Belgium, Armenia and South Africa", title: "Status by country", body: "One card per country: scheduled or in progress. The main idea, one system for many countries, reads at a glance." },
+      { src: "/images/details/safeguard-3.webp", alt: "Service cards with an icon and a short title", title: "One idea per card", body: "Each benefit has an icon and three words. Visitors scan first and read later." },
+    ],
     featured: true,
   },
   {
@@ -275,6 +288,11 @@ export const caseStudies: CaseStudy[] = [
       ],
       impact: "\"The favorites metric alone helped us close 15% more deals.\" No client left after launch.",
     },
+    details: [
+      { src: "/images/details/eyefly-1.webp", alt: "Summary cards for visits, favorites and leads", title: "Three numbers first", body: "Visits, favorites and leads share the top row. Favorites sit in the middle because they predict a sale better than visits." },
+      { src: "/images/details/eyefly-2.webp", alt: "Most visited and most saved units", title: "Which units to push", body: "Most visited on one side, most saved on the other. A unit that leads both lists is the Monday priority." },
+      { src: "/images/details/eyefly-3.webp", alt: "Table with leads per tower", title: "The detail comes last", body: "The full table is at the end, for people who need to check the number behind the recommendation." },
+    ],
     featured: true,
   },
   {
@@ -395,6 +413,11 @@ export const caseStudies: CaseStudy[] = [
       ],
       impact: "Tested in 3 companies with 200+ remote employees. An HR technology company later acquired the platform.",
     },
+    details: [
+      { src: "/images/details/workplace-1.webp", alt: "Two-minute break card and quick actions", title: "Two minutes, one click", body: "The daily break and the team chat are the first two actions on the screen." },
+      { src: "/images/details/workplace-2.webp", alt: "List of team events", title: "Together, on the calendar", body: "Team sessions look like any other meeting: a date, a time and a button to join." },
+      { src: "/images/details/workplace-3.webp", alt: "Guided meditation page", title: "Longer sessions, only if you want them", body: "The library holds longer exercises for people who look for them. Nothing pushes them." },
+    ],
     featured: false,
   },
   {

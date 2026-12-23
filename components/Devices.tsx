@@ -17,7 +17,7 @@ function Layer({ i, step, children }: { i: number; step: MotionValue<number>; ch
   );
 }
 
-function PannedScreen({ screen, pan, priority }: { screen: Screen; pan: MotionValue<number>; priority?: boolean }) {
+function PannedScreen({ screen, pan, priority, sizes }: { screen: Screen; pan: MotionValue<number>; priority?: boolean; sizes: string }) {
   const max = Math.max(0, 1 - SCREEN_RATIO / screen.ratio) * 100;
   const y = useTransform(pan, (v) => `${-max * v}%`);
   return (
@@ -28,13 +28,23 @@ function PannedScreen({ screen, pan, priority }: { screen: Screen; pan: MotionVa
         width={1600}
         height={Math.round(1600 * screen.ratio)}
         priority={priority}
+        sizes={sizes}
         className="w-full h-auto block"
       />
     </motion.div>
   );
 }
 
+/** `hero` fills the viewport, `card` sits in a column */
+type Fit = "hero" | "card";
+const SIZES = {
+  laptop: { hero: "(min-width: 1024px) 76vw, 84vw", card: "(min-width: 768px) 38vw, 78vw" },
+  phone: { hero: "18vw", card: "(min-width: 768px) 9vw, 18vw" },
+  fan: { hero: "26vw", card: "(min-width: 768px) 14vw, 26vw" },
+} as const;
+
 interface SceneProps {
+  fit?: Fit;
   media: ProjectMedia;
   /** 0 closed, 1 open */
   open: MotionValue<number>;
@@ -47,7 +57,7 @@ interface SceneProps {
   priority?: boolean;
 }
 
-function Laptop({ screens, open, step, pan, priority }: { screens: Screen[]; open: MotionValue<number>; step: MotionValue<number>; pan: MotionValue<number>; priority?: boolean }) {
+function Laptop({ screens, open, step, pan, priority, fit }: { screens: Screen[]; open: MotionValue<number>; step: MotionValue<number>; pan: MotionValue<number>; priority?: boolean; fit: Fit }) {
   const rotateX = useTransform(open, [0, 1], [-78, 0]);
   const light = useTransform(open, [0.35, 1], [0, 1]);
   return (
@@ -59,7 +69,7 @@ function Laptop({ screens, open, step, pan, priority }: { screens: Screen[]; ope
         <motion.div style={{ opacity: light }} className="relative overflow-hidden rounded-[0.8%/1.2%] aspect-[16/10] bg-[#14161b]">
           {screens.map((s, i) => (
             <Layer key={s.src} i={i} step={step}>
-              <PannedScreen screen={s} pan={pan} priority={priority && i === 0} />
+              <PannedScreen screen={s} pan={pan} priority={priority && i === 0} sizes={SIZES.laptop[fit]} />
             </Layer>
           ))}
         </motion.div>
@@ -71,19 +81,19 @@ function Laptop({ screens, open, step, pan, priority }: { screens: Screen[]; ope
   );
 }
 
-function Phone({ screens, step, priority }: { screens: Screen[]; step: MotionValue<number>; priority?: boolean }) {
+function Phone({ screens, step, priority, sizes }: { screens: Screen[]; step: MotionValue<number>; priority?: boolean; sizes: string }) {
   return (
     <div className={`${PHONE_SHELL} aspect-[390/844]`}>
       {screens.map((s, i) => (
         <Layer key={s.src} i={i} step={step}>
-          <Image src={s.src} alt={s.alt} fill sizes="400px" priority={priority && i === 0} className="object-cover" />
+          <Image src={s.src} alt={s.alt} fill sizes={sizes} priority={priority && i === 0} className="object-cover" />
         </Layer>
       ))}
     </div>
   );
 }
 
-function FanPhone({ side, screen, open, spread, step, priority }: { side: -1 | 0 | 1; screen: Screen; open: MotionValue<number>; spread: MotionValue<number>; step: MotionValue<number>; priority?: boolean }) {
+function FanPhone({ side, screen, open, spread, step, priority, fit }: { side: -1 | 0 | 1; screen: Screen; open: MotionValue<number>; spread: MotionValue<number>; step: MotionValue<number>; priority?: boolean; fit: Fit }) {
   const transform = useTransform([open, spread], ([o, s]: number[]) => {
     const x = side * (66 + 46 * s) * o;
     const y = (1 - o) * 45 + Math.abs(side) * 5 * (1 - s);
@@ -91,13 +101,13 @@ function FanPhone({ side, screen, open, spread, step, priority }: { side: -1 | 0
   });
   return (
     <motion.div className="absolute inset-0 origin-bottom" style={{ transform, zIndex: side ? 1 : 2 }}>
-      <Phone screens={[screen]} step={step} priority={priority} />
+      <Phone screens={[screen]} step={step} priority={priority} sizes={SIZES.fan[fit]} />
     </motion.div>
   );
 }
 
 /* The single device layout for every project. Box is always 16:11 */
-export function DeviceScene({ media, open, step, pan, spread, priority }: SceneProps) {
+export function DeviceScene({ media, open, step, pan, spread, priority, fit = "hero" }: SceneProps) {
   const zero = useMotionValue(0);
   const st = step ?? zero;
   const sp = spread ?? zero;
@@ -109,9 +119,9 @@ export function DeviceScene({ media, open, step, pan, spread, priority }: SceneP
     return (
       <div className="relative aspect-[16/11] w-full">
         <div className="absolute left-1/2 top-[3%] h-[94%] aspect-[390/844] -translate-x-1/2">
-          <FanPhone side={-1} screen={left} open={open} spread={sp} step={zero} priority={priority} />
-          <FanPhone side={1} screen={right} open={open} spread={sp} step={zero} priority={priority} />
-          <FanPhone side={0} screen={center} open={open} spread={sp} step={zero} priority={priority} />
+          <FanPhone side={-1} screen={left} open={open} spread={sp} step={zero} priority={priority} fit={fit} />
+          <FanPhone side={1} screen={right} open={open} spread={sp} step={zero} priority={priority} fit={fit} />
+          <FanPhone side={0} screen={center} open={open} spread={sp} step={zero} priority={priority} fit={fit} />
         </div>
       </div>
     );
@@ -120,11 +130,11 @@ export function DeviceScene({ media, open, step, pan, spread, priority }: SceneP
   return (
     <div className="relative aspect-[16/11] w-full">
       <div className="absolute left-1/2 top-1/2 w-full -translate-x-1/2 -translate-y-1/2">
-        <Laptop screens={media.desktop} open={open} step={st} pan={pan ?? zero} priority={priority} />
+        <Laptop screens={media.desktop} open={open} step={st} pan={pan ?? zero} priority={priority} fit={fit} />
       </div>
       {media.phones && (
         <motion.div className="absolute right-[1%] bottom-0 w-[19%]" style={{ x: phoneX, y: phoneY }}>
-          <Phone screens={media.phones} step={st} priority={priority} />
+          <Phone screens={media.phones} step={st} priority={priority} sizes={SIZES.phone[fit]} />
         </motion.div>
       )}
     </div>

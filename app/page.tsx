@@ -6,6 +6,7 @@ import { MaskedLines } from "@/components/MaskedLines";
 import { ScrubText } from "@/components/ScrubText";
 import { CountUp } from "@/components/CountUp";
 import { caseStudies } from "@/lib/portfolioData";
+import Link from "next/link";
 import { SITE_CONFIG } from "@/lib/constants";
 
 const processSteps = [
@@ -53,12 +54,12 @@ export default function Home() {
       <section id="work" className="py-24 md:py-32 px-6 md:px-12 lg:px-24 bg-white">
         <div className="max-w-7xl mx-auto">
           <ScrollReveal className="mb-16">
-            <p className="text-[10px] font-sans font-light text-[#999] tracking-[0.3em] uppercase mb-6">
+            <p className="text-xs font-sans text-[#6b6b6b] tracking-[0.18em] uppercase mb-6">
               Selected Work
             </p>
             <h2 className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-black leading-tight">
               <MaskedLines
-                lines={[{ text: "Eight projects." }, { text: "What changed, and why.", className: "text-[#c4c4c4]" }]}
+                lines={[{ text: "Eight projects." }, { text: "What changed, and why.", className: "text-[#8a8a8a]" }]}
               />
             </h2>
           </ScrollReveal>
@@ -75,7 +76,7 @@ export default function Home() {
       <section id="process" className="py-24 md:py-32 px-6 md:px-12 lg:px-24 bg-[#f5f5f5]">
         <div className="max-w-7xl mx-auto">
           <ScrollReveal className="mb-16">
-            <p className="text-[10px] font-sans font-light text-[#999] tracking-[0.3em] uppercase mb-6">
+            <p className="text-xs font-sans text-[#6b6b6b] tracking-[0.18em] uppercase mb-6">
               How I Work
             </p>
             <h2 className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-black leading-tight">
@@ -87,13 +88,13 @@ export default function Home() {
             {processSteps.map((step, i) => (
               <ScrollReveal key={step.number} delay={i * 0.06}>
                 <div className={`pt-10 pb-10 ${i < processSteps.length - 1 ? "border-b md:border-b-0 border-[#e0e0e0]" : ""} ${i < 2 ? "md:border-r md:border-[#e0e0e0] md:pr-10" : ""} ${i > 0 ? "md:pl-10" : ""}`}>
-                  <span className="font-display text-7xl text-[#e0e0e0] block mb-6">
+                  <span aria-hidden="true" className="font-display text-7xl text-[#8a8a8a] block mb-6">
                     {step.number}
                   </span>
                   <h3 className="font-display text-3xl text-black mb-4">
                     {step.title}
                   </h3>
-                  <p className="font-sans font-light text-[#666] leading-relaxed text-sm">
+                  <p className="font-sans text-[#666] leading-relaxed text-base">
                     {step.description}
                   </p>
                 </div>
@@ -108,33 +109,39 @@ export default function Home() {
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-start">
             <ScrollReveal>
-              <p className="text-[10px] font-sans font-light text-[#999] tracking-[0.3em] uppercase mb-6">
+              <p className="text-xs font-sans text-[#6b6b6b] tracking-[0.18em] uppercase mb-6">
                 About
               </p>
               <h2 className="font-display text-5xl md:text-6xl text-black leading-tight mb-8">
                 I lead, and I still build.
               </h2>
-              <ScrubText text={SITE_CONFIG.bio} className="font-sans text-xl md:text-2xl text-black leading-relaxed mb-6" />
-              <p className="font-sans font-light text-[#666] leading-relaxed mb-10 text-sm">
+              <ScrubText text={SITE_CONFIG.bio} dim={0.56} className="font-sans text-xl md:text-2xl text-black leading-relaxed mb-6" />
+              <p className="font-sans text-[#666] leading-relaxed mb-4 text-base">
                 My week goes from design reviews and mentoring to flows and prototypes.
                 Outside the bank I build my own products: the app for my CrossFit gym,
                 and a sleep tracker for my family.
               </p>
+              <Link
+                href="/about"
+                className="inline-flex items-center min-h-11 font-sans text-base text-black underline underline-offset-4 decoration-1 hover:decoration-2 mb-10"
+              >
+                Experience and background
+              </Link>
 
               <div className="flex items-center gap-4 min-[375px]:gap-8 border-t border-[#e0e0e0] pt-8">
                 <div>
                   <span className="font-display text-4xl min-[375px]:text-5xl text-black block"><CountUp value={10} suffix="+" /></span>
-                  <span className="font-sans font-light text-[10px] text-[#999] tracking-[0.08em] sm:tracking-[0.2em] uppercase">Years</span>
+                  <span className="font-sans text-xs text-[#6b6b6b] tracking-[0.08em] sm:tracking-[0.2em] uppercase">Years</span>
                 </div>
                 <div className="w-px h-12 bg-[#e0e0e0]" />
                 <div>
                   <span className="font-display text-4xl min-[375px]:text-5xl text-black block"><CountUp value={150} suffix="+" /></span>
-                  <span className="font-sans font-light text-[10px] text-[#999] tracking-[0.08em] sm:tracking-[0.2em] uppercase">Components</span>
+                  <span className="font-sans text-xs text-[#6b6b6b] tracking-[0.08em] sm:tracking-[0.2em] uppercase">Components</span>
                 </div>
                 <div className="w-px h-12 bg-[#e0e0e0]" />
                 <div>
                   <span className="font-display text-4xl min-[375px]:text-5xl text-black block"><CountUp value={6} /></span>
-                  <span className="font-sans font-light text-[10px] text-[#999] tracking-[0.08em] sm:tracking-[0.2em] uppercase">Designers</span>
+                  <span className="font-sans text-xs text-[#6b6b6b] tracking-[0.08em] sm:tracking-[0.2em] uppercase">Designers</span>
                 </div>
               </div>
             </ScrollReveal>
@@ -142,14 +149,14 @@ export default function Home() {
             <ScrollReveal delay={0.06}>
               <div className="space-y-8">
                 <div>
-                  <h3 className="font-sans font-light text-[10px] tracking-[0.25em] text-[#999] uppercase mb-5 border-b border-[#e0e0e0] pb-3">
+                  <h3 className="font-sans text-xs tracking-[0.18em] text-[#6b6b6b] uppercase mb-5 border-b border-[#e0e0e0] pb-3">
                     Expertise
                   </h3>
                   <div className="flex flex-wrap gap-2">
                     {skills.map((skill) => (
                       <span
                         key={skill}
-                        className="font-sans font-light text-xs text-black px-3 py-1.5 border border-[#e0e0e0] hover:bg-black hover:text-white hover:border-black transition-all duration-200"
+                        className="font-sans text-xs text-black px-3 py-1.5 border border-[#e0e0e0] hover:bg-black hover:text-white hover:border-black transition-all duration-200"
                       >
                         {skill}
                       </span>
@@ -158,12 +165,12 @@ export default function Home() {
                 </div>
 
                 <div>
-                  <h3 className="font-sans font-light text-[10px] tracking-[0.25em] text-[#999] uppercase mb-5 border-b border-[#e0e0e0] pb-3">
+                  <h3 className="font-sans text-xs tracking-[0.18em] text-[#6b6b6b] uppercase mb-5 border-b border-[#e0e0e0] pb-3">
                     Tools
                   </h3>
                   <div className="flex flex-wrap gap-x-4 gap-y-2">
                     {["Figma", "FigJam", "Claude Code", "Cursor", "React", "Supabase", "Pendo"].map((tool) => (
-                      <span key={tool} className="font-sans font-light text-sm text-[#999]">
+                      <span key={tool} className="font-sans text-sm text-[#6b6b6b]">
                         {tool}
                       </span>
                     ))}

@@ -36,7 +36,7 @@ export function AnimatedMetrics({ metrics }: AnimatedMetricsProps) {
             {["Metric", "Before", "After", "Delta"].map((h) => (
               <th
                 key={h}
-                className="text-left py-4 pr-6 text-[10px] font-sans text-[#767676] tracking-[0.2em] uppercase"
+                className="text-left py-4 pr-6 text-[10px] font-sans text-[#6b6b6b] tracking-[0.2em] uppercase"
               >
                 {h}
               </th>
@@ -55,12 +55,12 @@ export function AnimatedMetrics({ metrics }: AnimatedMetricsProps) {
               }}
             >
               <td className="sm:py-5 sm:pr-6 font-sans text-sm text-black">{metric.label}</td>
-              <td className="order-3 sm:py-5 sm:pr-6 font-sans font-light text-sm text-[#767676]">
+              <td className="order-3 sm:py-5 sm:pr-6 font-sans font-light text-sm text-[#6b6b6b]">
                 <span className="block sm:hidden text-[10px] tracking-[0.2em] uppercase mb-1">Before</span>
                 {metric.before}
               </td>
               <td className="order-4 text-right sm:text-left sm:py-5 sm:pr-6 font-sans text-sm text-black">
-                <span className="block sm:hidden text-[10px] text-[#767676] tracking-[0.2em] uppercase mb-1">After</span>
+                <span className="block sm:hidden text-[10px] text-[#6b6b6b] tracking-[0.2em] uppercase mb-1">After</span>
                 {metric.after}
               </td>
               <td

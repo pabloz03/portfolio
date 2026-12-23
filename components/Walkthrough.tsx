@@ -30,7 +30,7 @@ export function Walkthrough({ shots }: { shots: Shot[] }) {
                   animate={{ opacity: i === active ? 1 : 0, y: i === active ? 0 : i < active ? -32 : 32 }}
                   transition={{ y: SPRING, opacity: { duration: 0.25, ease: EASE_OUT } }}
                 >
-                  <Image src={shot.src} alt={shot.caption} fill className="object-cover" />
+                  <Image src={shot.src} alt={shot.caption} fill sizes="330px" className="object-cover" />
                 </motion.div>
               ))}
             </div>

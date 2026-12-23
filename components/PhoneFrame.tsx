@@ -13,7 +13,7 @@ interface PhoneFrameProps {
 export function PhoneFrame({ src, alt, className = "", priority }: PhoneFrameProps) {
   return (
     <div className={`${PHONE_SHELL} ${className}`}>
-      <Image src={src} alt={alt} width={780} height={1688} priority={priority} className="w-full h-auto block" />
+      <Image src={src} alt={alt} width={780} height={1688} priority={priority} sizes="260px" className="w-full h-auto block" />
     </div>
   );
 }

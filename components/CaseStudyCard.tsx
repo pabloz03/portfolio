@@ -27,7 +27,7 @@ export function CaseStudyCard({ caseStudy }: { caseStudy: CaseStudy }) {
         >
           <motion.div className="w-[80%]" style={{ scale }}>
             <div className="transition-transform duration-300 ease-out group-hover:scale-[1.04]">
-              <DeviceScene media={caseStudy.media} open={open} />
+              <DeviceScene media={caseStudy.media} open={open} fit="card" />
             </div>
           </motion.div>
           <div className="absolute z-10 top-5 right-5 size-11 rounded-full bg-white grid place-items-center opacity-0 scale-75 group-hover:opacity-100 group-hover:scale-100 group-focus-visible:opacity-100 group-focus-visible:scale-100 transition-[opacity,scale] duration-200 ease-out">
@@ -38,7 +38,7 @@ export function CaseStudyCard({ caseStudy }: { caseStudy: CaseStudy }) {
 
       <div className="flex flex-wrap gap-x-3 gap-y-1 mb-3">
         {caseStudy.tags.slice(0, 3).map((tag) => (
-          <span key={tag} className="text-[10px] font-sans text-[#767676] tracking-[0.15em] uppercase">
+          <span key={tag} className="text-xs font-sans text-[#6b6b6b] tracking-[0.08em] uppercase">
             {tag}
           </span>
         ))}
@@ -47,7 +47,7 @@ export function CaseStudyCard({ caseStudy }: { caseStudy: CaseStudy }) {
         <h3 className="font-display text-3xl text-black leading-tight">{caseStudy.title}</h3>
         <span className="font-display text-2xl text-[#333] whitespace-nowrap">{caseStudy.hook.metric}</span>
       </div>
-      <p className="font-sans font-light text-[#666] text-sm leading-relaxed">{caseStudy.subtitle}</p>
+      <p className="font-sans text-[#555] text-base leading-relaxed">{caseStudy.subtitle}</p>
     </Link>
   );
 }

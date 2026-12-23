@@ -5,7 +5,7 @@ import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } f
 function Step({ text, i, n, p }: { text: string; i: number; n: number; p: MotionValue<number> }) {
   const at = n > 1 ? i / (n - 1) : 0;
   const on = useTransform(p, [at - 0.08, at], [0, 1]);
-  const opacity = useTransform(on, [0, 1], [0.3, 1]);
+  const opacity = useTransform(on, [0, 1], [0.56, 1]);
   const x = useTransform(on, [0, 1], [16, 0]);
   const scale = useTransform(on, [0, 1], [0.7, 1]);
   return (
