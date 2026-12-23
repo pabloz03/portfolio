@@ -177,7 +177,7 @@ export const caseStudies: CaseStudy[] = [
     subtitle: "The athlete app, admin panel and website of the CrossFit gym I run",
     hook: { metric: "-70% Admin Time", statement: "GURO Box is my gym and my product. I designed its athlete app, admin panel and website in 8 weeks, and I still improve them with the people who train there." },
     tags: ["0→1 Product", "Mobile App", "Design + Code"],
-    media: { accent: "#cfe832", desktop: [desktop("guro-desktop", "GURO Box landing page")], phones: [phone("guro-phone", "GURO Box athlete app sign-in")] },
+    media: { accent: "#cfe832", desktop: [desktop("guro-panel", "GURO Box admin dashboard with members, workout of the day and recent scores"), desktop("guro-athletes", "GURO Box member list sorted by last visit"), desktop("guro-desktop", "GURO Box landing page")], phones: [phone("guro-app-home", "GURO Box athlete app home"), phone("guro-app-wod", "Workout of the day in the athlete app"), phone("guro-app-rank", "Leaderboard in the athlete app")] },
     year: "2024 – Present",
     role: "Product Designer and Owner",
     timeline: "8 weeks to launch, then continuous",
@@ -200,17 +200,17 @@ export const caseStudies: CaseStudy[] = [
       approach: "Three products on one design system: an app for athletes, a mobile-first panel for coaches, and a website that brings in new members.",
       architecture: [
         "Athlete app: daily workout, one-tap logging, automatic personal records and leaderboard",
-        "Admin panel: members, workouts and payments from a phone",
-        "Early warning: a flag for members absent for two weeks",
+        "Admin panel: members, workouts, payments and push alerts from a phone",
+        "Early warning: the last visit turns yellow after one week and red after two",
         "Movement library: a video for each movement in the workout of the day",
         "Website: 20+ headlines tested, 15 new members in the first month",
       ],
     },
     design: {
-      direction: "Dark for athletes in training. Light for coaches who read it all day.",
+      direction: "One dark system. Color means something needs attention.",
       iterations: [
-        { title: "V1: One dark theme", rationale: "It looked consistent, but the dark admin panel tired coaches over a full day. Rejected." },
-        { title: "V2: Theme by context (Final)", rationale: "Dark athlete app, light admin panel, same components underneath." },
+        { title: "Athlete app", rationale: "Dark by default, with a light mode in the profile. The bright green marks the workout and the athlete's own result." },
+        { title: "Admin panel", rationale: "The same base and components, with more data per screen. Yellow means a week without a visit. Red means two." },
       ],
     },
     implementation: {
@@ -228,6 +228,11 @@ export const caseStudies: CaseStudy[] = [
       ],
       impact: "I use this product every day as an owner. That is the fastest feedback a designer can get.",
     },
+    details: [
+      { src: "/images/details/guro-1.webp", alt: "Member list sorted by last visit, with 23 and 17 days in red and 9 days in yellow", title: "Who stopped coming", body: "Sort by last visit and the members at risk go to the top. The coach can write to them before they leave. Sample data." },
+      { src: "/images/details/guro-2.webp", alt: "Leaderboard with the athlete's own row highlighted", title: "Your row stands out", body: "The athlete's own result has a green outline. They find their place without a search." },
+      { src: "/images/details/guro-3.webp", alt: "Strength block with sets and load in a green bar", title: "Readable from the floor", body: "Sets and load are the largest element on the screen. An athlete reads them with the phone next to the bar." },
+    ],
     featured: true,
   },
   {

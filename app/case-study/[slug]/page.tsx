@@ -226,7 +226,8 @@ export default async function CaseStudyPage({ params }: Props) {
               const isFinal =
                 iter.title.toLowerCase().includes("final") ||
                 iter.title.toLowerCase().includes("v3") ||
-                (i === cs.design.iterations.length - 1 &&
+                (/\d/.test(iter.title) &&
+                  i === cs.design.iterations.length - 1 &&
                   cs.design.iterations.length > 1);
               return (
                 <ScrollReveal key={i} delay={i * 0.06}>
