@@ -92,9 +92,9 @@ export default async function CaseStudyPage({ params }: Props) {
         </div>
       </section>
 
-      {cs.slug === "arrullo" && <SyncDemo />}
+      {cs.slug === "lull" && <SyncDemo />}
       {cs.slug === "aurora" && <TokenDemo />}
-      {cs.slug === "cuerpo" && <BodyTurn />}
+      {cs.slug === "contour" && <BodyTurn />}
 
       {/* ── OVERVIEW STRIP ───────────────────────────────────────────── */}
       <section className="py-12 px-6 md:px-12 lg:px-24 border-b border-[#f5f5f5]">
@@ -215,7 +215,7 @@ export default async function CaseStudyPage({ params }: Props) {
         </div>
       </section>
 
-      {cs.slug === "cuerpo" && <PlateScan />}
+      {cs.slug === "contour" && <PlateScan />}
 
       {/* ── DESIGN ITERATIONS ────────────────────────────────────────── */}
       <ExpandPanel id="design">

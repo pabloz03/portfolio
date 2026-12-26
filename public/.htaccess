@@ -1,5 +1,7 @@
 <IfModule mod_rewrite.c>
 RewriteEngine On
+RewriteRule ^case-study/arrullo(\.html)?/?$ /case-study/lull [R=301,L]
+RewriteRule ^case-study/cuerpo(\.html)?/?$ /case-study/contour [R=301,L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI}.html -f
 RewriteRule ^(.*)$ $1.html [L]

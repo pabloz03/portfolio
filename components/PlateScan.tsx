@@ -66,7 +66,7 @@ export function PlateScan() {
           transition={{ duration: 0.4, ease: EASE_OUT }}
           className="relative aspect-square overflow-hidden rounded-3xl"
         >
-          <Image src="/images/screens/cuerpo-dish.webp" alt="A plate with chicken, rice, black beans and carrot" fill sizes="(min-width: 1024px) 42vw, 90vw" className="object-cover" />
+          <Image src="/images/screens/contour-dish.webp" alt="A plate with chicken, rice, black beans and carrot" fill sizes="(min-width: 1024px) 42vw, 90vw" className="object-cover" />
           {inView && !reduced && (
             <motion.div
               aria-hidden="true"

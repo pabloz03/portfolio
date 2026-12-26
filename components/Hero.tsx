@@ -4,14 +4,14 @@ import { caseStudies, type ProjectMedia } from "@/lib/portfolioData";
 import { ArrowDown } from "lucide-react";
 
 const bySlug = (slug: string) => caseStudies.find((c) => c.slug === slug)!;
-const [aurora, arrullo, eyefly, guro] = ["aurora", "arrullo", "eyefly-analytics", "guro-box"].map(bySlug);
+const [aurora, lull, eyefly, guro] = ["aurora", "lull", "eyefly-analytics", "guro-box"].map(bySlug);
 
 const media: ProjectMedia = {
   accent: "#9aa7bd",
   desktop: [aurora, eyefly, guro].map((c) => ({ ...c.media.desktop![0], ratio: 0.625 })),
-  phones: [arrullo, eyefly, guro].map((c) => c.media.phones![0]),
+  phones: [lull, eyefly, guro].map((c) => c.media.phones![0]),
 };
-const labels = [`${aurora.title} · ${arrullo.title}`, eyefly.title, guro.title];
+const labels = [`${aurora.title} · ${lull.title}`, eyefly.title, guro.title];
 
 export function Hero() {
   return (
