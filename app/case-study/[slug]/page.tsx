@@ -12,6 +12,10 @@ import { NextProject } from "@/components/NextProject";
 import { TokenDemo } from "@/components/TokenDemo";
 import { SyncDemo } from "@/components/SyncDemo";
 import { Walkthrough } from "@/components/Walkthrough";
+import { BodyTurn } from "@/components/BodyTurn";
+import { PlateScan } from "@/components/PlateScan";
+import { CaseNav } from "@/components/CaseNav";
+import { ExpandPanel } from "@/components/ExpandPanel";
 import { Footer } from "@/components/Footer";
 import type { Metadata } from "next";
 
@@ -53,6 +57,7 @@ export default async function CaseStudyPage({ params }: Props) {
   return (
     <main className="bg-white">
       <ScrollProgress />
+      <CaseNav />
       {/* ── HERO ─────────────────────────────────────────────────────── */}
       <PinnedHero media={cs.media} tone="dark">
         <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24 h-full flex flex-col pt-24 lg:pt-0 lg:justify-center short:pt-20 land:!pt-12 land:justify-center">
@@ -89,6 +94,7 @@ export default async function CaseStudyPage({ params }: Props) {
 
       {cs.slug === "arrullo" && <SyncDemo />}
       {cs.slug === "aurora" && <TokenDemo />}
+      {cs.slug === "cuerpo" && <BodyTurn />}
 
       {/* ── OVERVIEW STRIP ───────────────────────────────────────────── */}
       <section className="py-12 px-6 md:px-12 lg:px-24 border-b border-[#f5f5f5]">
@@ -129,7 +135,7 @@ export default async function CaseStudyPage({ params }: Props) {
       </section>
 
       {/* ── PROBLEM SPACE ────────────────────────────────────────────── */}
-      <section className="py-24 px-6 md:px-12 lg:px-24">
+      <section id="problem" className="py-24 px-6 md:px-12 lg:px-24">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
           <ScrollReveal>
             <p className="font-sans text-xs tracking-[0.2em] text-[#6b6b6b] uppercase mb-6">
@@ -191,7 +197,7 @@ export default async function CaseStudyPage({ params }: Props) {
       </section>
 
       {/* ── SOLUTION ARCHITECTURE ────────────────────────────────────── */}
-      <section className="py-24 px-6 md:px-12 lg:px-24">
+      <section id="solution" className="py-24 px-6 md:px-12 lg:px-24">
         <div className="max-w-7xl mx-auto">
           <ScrollReveal className="mb-12">
             <p className="font-sans text-xs tracking-[0.2em] text-[#6b6b6b] uppercase mb-4">
@@ -209,8 +215,10 @@ export default async function CaseStudyPage({ params }: Props) {
         </div>
       </section>
 
+      {cs.slug === "cuerpo" && <PlateScan />}
+
       {/* ── DESIGN ITERATIONS ────────────────────────────────────────── */}
-      <section className="py-24 px-6 md:px-12 lg:px-24 bg-black">
+      <ExpandPanel id="design">
         <div className="max-w-7xl mx-auto">
           <ScrollReveal className="mb-12">
             <p className="font-sans text-xs tracking-[0.2em] text-[#999] uppercase mb-4">
@@ -261,7 +269,7 @@ export default async function CaseStudyPage({ params }: Props) {
             })}
           </div>
         </div>
-      </section>
+      </ExpandPanel>
 
       {cs.gallery && <Walkthrough shots={cs.gallery} />}
       {cs.details && <CloserLook details={cs.details} />}
@@ -289,7 +297,7 @@ export default async function CaseStudyPage({ params }: Props) {
       </section>
 
       {/* ── OUTCOMES ─────────────────────────────────────────────────── */}
-      <section className="py-24 px-6 md:px-12 lg:px-24 bg-[#f5f5f5]">
+      <section id="results" className="py-24 px-6 md:px-12 lg:px-24 bg-[#f5f5f5]">
         <div className="max-w-7xl mx-auto">
           <ScrollReveal className="mb-12">
             <p className="font-sans text-xs tracking-[0.2em] text-[#6b6b6b] uppercase mb-4">

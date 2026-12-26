@@ -7,7 +7,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Tilt } from "@/components/Tilt";
 import { DeviceScene } from "@/components/Devices";
 
-export function CaseStudyCard({ caseStudy }: { caseStudy: CaseStudy }) {
+export function CaseStudyCard({ caseStudy, wide }: { caseStudy: CaseStudy; wide?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "center 0.55"] });
@@ -16,16 +16,16 @@ export function CaseStudyCard({ caseStudy }: { caseStudy: CaseStudy }) {
   const scale = useTransform(open, [0, 1], [0.84, 1]);
 
   return (
-    <Link href={`/case-study/${caseStudy.slug}`} className="group block">
-      <Tilt max={4} className="mb-6">
+    <Link href={`/case-study/${caseStudy.slug}`} className={`group block ${wide ? "md:col-span-2" : ""}`}>
+      <Tilt max={wide ? 2 : 4} className="mb-6">
         <div
           ref={ref}
-          className="relative overflow-hidden rounded-3xl aspect-[4/3] grid place-items-center"
+          className={`relative overflow-hidden rounded-3xl aspect-[4/3] ${wide ? "md:aspect-[21/9]" : ""} grid place-items-center`}
           style={{
             background: `radial-gradient(90% 70% at 50% 105%, color-mix(in srgb, ${caseStudy.media.accent} 38%, #eceef1) 0%, #eceef1 100%)`,
           }}
         >
-          <motion.div className="w-[80%]" style={{ scale }}>
+          <motion.div className={`w-[80%] ${wide ? "md:w-[52%]" : ""}`} style={{ scale }}>
             <div className="transition-transform duration-300 ease-out group-hover:scale-[1.04]">
               <DeviceScene media={caseStudy.media} open={open} fit="card" />
             </div>

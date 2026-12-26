@@ -59,14 +59,14 @@ export default function Home() {
             </p>
             <h2 className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-black leading-tight">
               <MaskedLines
-                lines={[{ text: "Eight projects." }, { text: "What changed, and why.", className: "text-[#8a8a8a]" }]}
+                lines={[{ text: "Nine projects." }, { text: "What changed, and why.", className: "text-[#8a8a8a]" }]}
               />
             </h2>
           </ScrollReveal>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16">
-            {ordered.map((cs) => (
-              <CaseStudyCard key={cs.id} caseStudy={cs} />
+            {ordered.map((cs, i) => (
+              <CaseStudyCard key={cs.id} caseStudy={cs} wide={i === 0 && ordered.length % 2 === 1} />
             ))}
           </div>
         </div>
@@ -119,7 +119,7 @@ export default function Home() {
               <p className="font-sans text-[#666] leading-relaxed mb-4 text-base">
                 My week goes from design reviews and mentoring to flows and prototypes.
                 Outside the bank I build my own products: the app for my CrossFit gym,
-                and a sleep tracker for my family.
+                a sleep tracker for my family, and a body and meal tracker for myself.
               </p>
               <Link
                 href="/about"

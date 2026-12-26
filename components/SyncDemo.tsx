@@ -163,7 +163,7 @@ export function SyncDemo() {
   const toRight = push?.to === "dad";
 
   return (
-    <section className="py-24 px-6 md:px-12 lg:px-24 bg-[#0c111f] overflow-hidden">
+    <section data-dark className="py-24 px-6 md:px-12 lg:px-24 bg-[#0c111f] overflow-hidden">
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr_1.3fr] gap-14 items-center">
         <div>
           <h2 className="font-display text-5xl md:text-6xl text-white leading-none mb-6">

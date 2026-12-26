@@ -10,9 +10,15 @@ function Shot({ detail, wide }: { detail: Detail; wide: boolean }) {
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const scale = useTransform(scrollYProgress, [0, 0.5], reduced ? [1, 1] : [1.14, 1]);
+  /* The wide shot opens from a smaller card, up to the full column */
+  const { scrollYProgress: enter } = useScroll({ target: ref, offset: ["start 0.95", "center 0.6"] });
+  const clipPath = useTransform(enter, (v) => {
+    const k = reduced || !wide ? 0 : 1 - v;
+    return `inset(${k * 9}% ${k * 13}% round 24px)`;
+  });
   return (
     <figure className={wide ? "md:col-span-2" : ""}>
-      <div ref={ref} className="overflow-hidden rounded-3xl bg-[#e9ebf0] aspect-[3/2]">
+      <motion.div ref={ref} style={{ clipPath }} className="overflow-hidden rounded-3xl bg-[#e9ebf0] aspect-[3/2]">
         <motion.div style={{ scale }} className="relative h-full">
           <Image
             src={detail.src}
@@ -22,7 +28,7 @@ function Shot({ detail, wide }: { detail: Detail; wide: boolean }) {
             className="object-cover"
           />
         </motion.div>
-      </div>
+      </motion.div>
       <figcaption className="mt-5 max-w-xl">
         <span className="font-display text-2xl text-black block mb-1">{detail.title}</span>
         <span className="font-sans text-[#555] leading-relaxed">{detail.body}</span>

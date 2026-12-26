@@ -301,6 +301,69 @@ export const caseStudies: CaseStudy[] = [
     featured: true,
   },
   {
+    id: "cuerpo",
+    slug: "cuerpo",
+    title: "Cuerpo",
+    subtitle: "A body and meal tracker with a 3D model you can measure and a camera that reads your plate",
+    hook: { metric: "7 Sections to 2", statement: "I built Cuerpo for myself. A body scan, a tape measure and every meal of the day now fit in two screens and one camera button." },
+    tags: ["0→1 Product", "3D Interface", "Built with AI"],
+    media: { accent: "#ea8a62", phones: [phone("cuerpo-body", "Cuerpo body screen with a 3D model and tape measures"), phone("cuerpo-today", "Cuerpo today screen with the meal plan"), phone("cuerpo-plate", "Cuerpo plate analysis with calories and macros")] },
+    year: "2026",
+    role: "Product Designer and Builder",
+    timeline: "December 2026",
+    team: ["Solo project", "Built with Claude"],
+    problem: {
+      context: "A body scan gives you a sheet with dozens of numbers. A diet gives you a list. Neither one tells you what to eat now, or whether last month worked.",
+      insight: "People stop logging when it feels like data entry. The app had to ask for less and show more.",
+      baseline: "Scans on paper · meals in memory · no link between them",
+    },
+    discovery: {
+      research: "My own use: scan reports, a survey of my tastes and schedule, and every moment where I skipped a log.",
+      keyInsights: [
+        "Four things matter every day: weight, goal, measures and meals. The rest can work in the background",
+        "A number means little without a place. \"Trunk\" is clear on a body and abstract in a table",
+        "Typing a meal takes more effort than eating it, so the camera has to do the first draft",
+        "A plan that repeats the same plates is abandoned, however correct it is",
+      ],
+    },
+    solution: {
+      approach: "Two screens and one button. Today answers what to eat. Body answers how it is going. The camera logs the rest.",
+      architecture: [
+        "3D body: turn it, tap a zone and slide a ruler to log a measure",
+        "Fat and muscle by zone, colored on the same model from the scan",
+        "Plate photo: Claude estimates each food, and the code adds up the totals",
+        "Four weeks of menus: 28 days and 35 dishes, each one replaceable",
+        "Scan reader: a photo of the report becomes data, after a review",
+      ],
+    },
+    design: {
+      direction: "Fewer screens. Bigger answers.",
+      iterations: [
+        { title: "V1: The full dashboard", rationale: "Seven sections with every metric in the report. Complete, and too much to open at breakfast. Rejected." },
+        { title: "V2: Photo first", rationale: "The plate camera and a home screen widget. Logging got faster, but the seven sections stayed." },
+        { title: "V3: Two screens (Final)", rationale: "Only weight, goal, measures and meals. The flat silhouette became a 3D body that you can measure." },
+      ],
+    },
+    implementation: {
+      specs: "Three.js for the body, Supabase for the history and Claude for the plate and the scan. The data on this page is fictional, and the dish photos are AI-generated.",
+      constraints: "An estimate from a photo can be wrong. Portions are editable, the confidence level is visible, and nothing is saved before a review.",
+    },
+    outcomes: {
+      metrics: [
+        { label: "Main Sections", before: "7", after: "2 and a camera", delta: "-5" },
+        { label: "Meal Logging", before: "Typing", after: "One photo", delta: "Review and save" },
+        { label: "Menus in Rotation", before: "6", after: "28", delta: "35 dishes" },
+      ],
+      impact: "Removing five sections made the product better than any feature I added to it.",
+    },
+    gallery: [
+      { src: "/images/screens/cuerpo-today.webp", caption: "Today screen with lunch, its calories and one button to log it", title: "What do I eat now?", body: "The next meal opens first, with its portions. One tap logs it. Another tap swaps it for a different dish." },
+      { src: "/images/screens/cuerpo-ruler.webp", caption: "Waist measure with a sliding ruler under the 3D body", title: "A ruler, not a keyboard.", body: "Tap the waist and the camera moves in. Slide to the number, and the body changes shape as you slide." },
+      { src: "/images/screens/cuerpo-body.webp", caption: "Body screen with weight, goal and measures on the model", title: "Every number has a place.", body: "Weight and goal at the top. Measures, fat and muscle on the body, not in a table." },
+    ],
+    featured: true,
+  },
+  {
     id: "arrullo",
     slug: "arrullo",
     title: "Arrullo",

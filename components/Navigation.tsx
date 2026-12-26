@@ -26,7 +26,11 @@ export function Navigation() {
     const onScroll = () => {
       setScrolled(window.scrollY > 80);
       const hero = document.querySelector<HTMLElement>("main section");
-      setOverHero(!hero || window.scrollY < hero.offsetHeight - 60);
+      const dark = [...document.querySelectorAll("main [data-dark]")].some((el) => {
+        const r = el.getBoundingClientRect();
+        return r.top <= 30 && r.bottom > 30;
+      });
+      setOverHero(!hero || window.scrollY < hero.offsetHeight - 60 || dark);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
